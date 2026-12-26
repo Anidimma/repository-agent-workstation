@@ -20,6 +20,9 @@ async function build() {
   server = server.replace(/'Reports whether the in-Resolve.*',/, "'Report the Resolve ping, product and version. No editing.',");
   if (server.split('server.registerTool(').length !== 2) throw Error('Unexpected tool count');
   let lua = read('bridge/resolve_mcp_bridge.lua');
+  const windows=fs.readFileSync(path.join(out,'windows-status.lua'),'utf8');
+  lua=lua.replace('-- Requests ----',windows+'\n-- Requests ----');
+  if (!lua.includes('local function windows_status()')) throw Error('Missing Windows status hook');
   lua = splice(lua,'-- loadfile + call','-- The id is spliced',`-- Resolve's menu sandbox may omit io. Sample only the fixed ping flags.
 local function load_request(path)
   local id = ""
@@ -43,9 +46,23 @@ end
   fs.writeFileSync(path.join(out,'LICENSE'),read('LICENSE'));
   const dest=path.join(root,'server/status');
   fs.mkdirSync(dest,{recursive:true});
+  fs.copyFileSync(path.join(out,'windows-ping.cjs'),path.join(dest,'windows-ping.cjs'));
   for (const file of fs.readdirSync(path.join(root,'src')).filter(f=>f.endsWith('.ts'))) {
     let source=file==='server.ts' ? server : read('src/'+file);
     if (file==='protocol.ts') {
+      source=source.replace('async status(): Promise<BridgeStatus> {',`async status(): Promise<BridgeStatus> {
+        if (process.platform==='win32' && path.basename(this.stateDir)==='cursebreaker-status') {
+          const base = {lock:this.lock,state_dir:this.stateDir,alive:false};
+          try {
+            await this.ensureLock(2000);
+            try {
+              const file=path.join(process.env.APPDATA,'Blackmagic Design','DaVinci Resolve','Support','logs','ResolveDebug.txt');
+              return {...base,...await require('./windows-ping.cjs').ping(this.stateDir,file)};
+            } finally { this.releaseLockSync(); }
+          } catch (e) {
+            return {...base,reason:e.kind || 'bridge_error',detail:e.code || 'Windows status unavailable'};
+          }
+        }`);
       // Under the upstream per-server lock, publish the ready marker last.
       source=splice(source,'const id = randomUUID()', 'await retryTransient(() => this.fs.rename',`
     if (op !== 'ping') throw Error('Only status pings are supported');

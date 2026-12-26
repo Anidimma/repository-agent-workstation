@@ -5,10 +5,10 @@ Inspected [saadk408/davinci-resolve-lua-mcp at a10acbc](https://github.com/saadk
 ## How a status call works
 
 1. CurseBreaker launches the local Node entry point in `davinci-resolve-lua-mcp/server/status/index.js` over stdio. Only `resolve_status` is registered. The server skips automatic script installation.
-2. The operator starts **Workspace → Scripts → CurseBreaker_Status** once per Resolve session. The script lives in the per-user Fusion Scripts Utility folder. Restart Resolve if the menu was already loaded.
-3. The script saves session metadata through Fusion preferences. The server looks under the Resolve Support Fusion Profiles directory for a profile containing `Fusion.prefs`.
-4. Under the server lock, Node encodes a 32-bit request ID using the presence of empty files named `next.lua.bit0` through `next.lua.bit31` in the dedicated state directory. It publishes `next.lua` last as a ready marker. Lua checks only file existence with `bmd.fileexists`. No file contents are read or executed. Fusion saves the response through its preferences API. Node checks the ID, operation and session and clears the markers. The ID correlates replies and does not authenticate them.
-5. A live response includes the Resolve product, version and session information. It does not establish which project is open. Do not use it as evidence of project identity.
+2. Open a project and choose **Workspace → Scripts → CurseBreaker_Status** before each check on Windows. Look in Utility if grouped. After a server update, reload the CurseBreaker VS Code window before the first check.
+3. Ask Codex to call `resolve_status` once, or use the probe below. Each consumes one activation when the result shows `mode: once`.
+4. On this Windows installation the menu host exposes in-memory preferences but lacks SavePrefs and Lua file I/O. The dedicated Windows server uses a random 64-bit ID encoded as empty marker files under `%USERPROFILE%\.davinci-resolve-lua-mcp\cursebreaker-status`. Lua checks only their existence and queries Resolve's product, version and PID.
+5. The server checks up to 16 KiB of newly appended text in the local Resolve Support logs file `ResolveDebug.txt` for a matching CB_STATUS_V1 reply. It discards unrelated lines. Normal output is muted on the tested host. A deliberate labelled Lua error delivers the one-shot reply and ends the script. This diagnostic appears as ERROR even on a successful ping. The ID correlates replies but does not authenticate them or establish the open project.
 
 ## Scope and maintenance
 
@@ -25,8 +25,14 @@ From the workstation folder in PowerShell
 & $bridgePython "$workstation\tools\probe_resolve_status.py"
 ```
 
-Exit 0 means a live reply. Exit 2 means the MCP server answered but Resolve did not. For `prefs_missing`, open a scratch project, start the script and check the Fusion profile directory. For `never_started`, run the script from the menu. For `no_reply`, reload the Codex window to restart Node, then verify the running session, file existence checks and preference saving. Quit Resolve to stop the script. Avoid concurrent copies of the Lua bridge because they share preference keys.
+Exit 0 means a live reply. Exit 2 means the MCP server answered but Resolve did not. For `no_reply`, click the menu entry once and try one call. For `prefs_missing` on Windows, check for a stale Node process or build and verify the configured state folder ends in `cursebreaker-status`. Restart the Codex window. The older Fusion preferences transport remains available outside this Windows configuration.
 
-Run `node tests/resolve-status.cjs` to exercise the generated server against simulated preferences. This check does not launch Resolve or execute Lua.
+Run `node tests/windows-ping.cjs` for the Windows transport and `node tests/resolve-status.cjs` for simulated preferences. Neither test launches Resolve.
+
+## Separate media test
+
+The manual MediaTest script is independent of the MCP status call. It creates a new bin, timeline and render job only in `CurseBreaker_MCP_Test`. It changes render settings and selects the new timeline. Keep it out of production projects.
+
+The source generator uses Pillow and imageio-ffmpeg installed under `.venv/resolve-proof-libs`. Run `tools/create_resolve_media.py` with the workstation Python to create the original video, audio, still and preview in an empty Resolve-Test folder. Before installing the MediaTest template replace `@@MEDIA@@` with the absolute output folder using forward slashes and `@@RUN@@` with a fresh eight-digit hexadecimal ID. Validate the completed render using `tools/check_resolve_render.py <id>`. Outputs are excluded from Git.
 
 The Python Resolve worker in Creative Bridge is a separate integration. It remains in manual handoff mode unless explicitly bound to an approved project.

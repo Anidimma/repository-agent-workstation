@@ -1,0 +1,118 @@
+-- One bounded operation. No arbitrary code, requests, paths or project selection.
+local dir = [==[@@MEDIA@@]==]
+local projectName = "CurseBreaker_MCP_Test"
+local name = "CB Orbit - @@RUN@@"
+local output = "Resolve-Orbit-@@RUN@@"
+local function run()
+  local r = resolve
+  if not r and type(Resolve)=="function" then r=Resolve() end
+  if not r and bmd and bmd.scriptapp then r=bmd.scriptapp("Resolve") end
+  assert(r, "Resolve scripting unavailable")
+  local pm = assert(r:GetProjectManager())
+  local p = assert(pm:GetCurrentProject(), "Open the test project")
+  local uid = p:GetUniqueId()
+  local function guard()
+    local active = pm:GetCurrentProject()
+    assert(uid and uid~="" and active and active:GetName()==projectName and active:GetUniqueId()==uid,
+           "Test project is not active")
+    assert(not p:IsRenderingInProgress(), "Another render is running")
+  end
+  guard()
+  if bmd and bmd.fileexists then
+    assert(not bmd.fileexists(dir.."/"..output..".mp4"), "Output already exists")
+    for _,file in ipairs({"Orbit.mp4","Sync.wav","Slate.png"}) do
+      assert(bmd.fileexists(dir.."/"..file), "Missing "..file)
+    end
+  end
+  for i=1,p:GetTimelineCount() do
+    assert(p:GetTimelineByIndex(i):GetName()~=name,"This timeline already exists")
+  end
+  local pool=assert(p:GetMediaPool())
+  local root=assert(pool:GetRootFolder())
+  local folder
+  for _,child in ipairs(root:GetSubFolderList() or {}) do
+    if child:GetName()==name then folder=child end
+  end
+  local format
+  for _,extension in pairs(p:GetRenderFormats() or {}) do
+    if extension=="mp4" then format=extension end
+  end
+  assert(format,"MP4 unavailable")
+  local codec
+  for label,value in pairs(p:GetRenderCodecs(format) or {}) do
+    if type(label)=="string" and type(value)=="string" and label:lower():gsub("[^%w]",""):find("h264",1,true) then codec=value; break end
+  end
+  assert(codec,"H.264 unavailable")
+  guard()
+  folder=folder or assert(pool:AddSubFolder(root,name),"Cannot create test bin")
+  assert(pool:SetCurrentFolder(folder))
+  local function windows(path) return (path:gsub("/",string.char(92))) end
+  local function import(file)
+    guard()
+    local path=windows(dir.."/"..file)
+    local function existing()
+      for _,clip in ipairs(folder:GetClipList() or {}) do
+        local props=clip:GetClipProperty() or {}
+        local src=props["File Path"] or props.FilePath
+        if type(src)=="string" and windows(src):lower()==path:lower() then return clip end
+        assert(clip:GetName()~=file,"Unverified clip already in bin: "..file)
+      end
+    end
+    local old=existing()
+    if old then return old end
+    for _,operation in ipairs({
+      function() return pool:ImportMedia({path}) end,
+      function() return pool:ImportMedia({{FilePath=path}}) end,
+      function() return r:GetMediaStorage():AddItemListToMediaPool({{media=path}}) end,
+      function() return r:GetMediaStorage():AddItemListToMediaPool({path}) end
+    }) do
+      guard()
+      local ok,items=pcall(operation)
+      if ok and type(items)=="table" and items[1] then return items[1] end
+      local found=existing()
+      if found then return found end
+    end
+    error("Import failed: "..file..". Drag the three source files into "..name.." and retry.")
+  end
+  local video=import("Orbit.mp4")
+  local audio=import("Sync.wav")
+  local still=import("Slate.png")
+  guard()
+  local tl=assert(pool:CreateEmptyTimeline(name),"Timeline creation failed")
+  local timelineId=assert(tl:GetUniqueId())
+  assert(timelineId~="","No timeline identifier")
+  if not p:GetCurrentTimeline() or p:GetCurrentTimeline():GetUniqueId()~=timelineId then assert(p:SetCurrentTimeline(tl)) end
+  local function activeTimeline()
+    guard()
+    assert(p:GetCurrentTimeline():GetUniqueId()==timelineId,"Active timeline changed")
+  end
+  local function append(clip,kind,at,frames)
+    activeTimeline()
+    local spec={mediaPoolItem=clip,mediaType=kind,trackIndex=1,recordFrame=at}
+    if frames then spec.startFrame=0; spec.endFrame=frames end
+    local items=assert(pool:AppendToTimeline({spec}), "Timeline append failed: "..tostring(kind))
+    return assert(items[1],"Empty timeline result")
+  end
+  local start=tl:GetStartFrame()
+  local motion=append(video,1,start)
+  append(audio,2,start)
+  local ok,settings=pcall(function() return tl:GetSettings() end)
+  local fps=ok and settings and tonumber(settings.timelineFrameRate) or 24
+  append(still,1,motion:GetEnd(),math.floor(2*fps))
+  activeTimeline()
+  assert(#tl:GetItemListInTrack("video",1)==2 and #tl:GetItemListInTrack("audio",1)==1,"Unexpected tracks")
+  assert(p:SetCurrentRenderMode(1),"Single clip mode unavailable")
+  assert(p:SetCurrentRenderFormatAndCodec(format,codec),"Cannot select MP4/H.264")
+  assert(p:SetRenderSettings({TargetDir=windows(dir),CustomName=output,SelectAllFrames=true,
+    ExportVideo=true,ExportAudio=true,FormatWidth=1280,FormatHeight=720}),"Cannot set render parameters")
+  activeTimeline()
+  local id=assert(p:AddRenderJob(),"Cannot queue render")
+  assert(type(id)=="string" and id~="","Invalid render ID")
+  activeTimeline()
+  assert(p:StartRendering({id},false),"Job queued but did not start")
+end
+local ok,err=pcall(run)
+if not ok then
+  print("CurseBreaker test stopped: "..tostring(err))
+  error(err)
+end

@@ -13,3 +13,4 @@ __pycache__/
 *.local.json
 *.pem
 *.key
+/Resolve-Test/

@@ -11,6 +11,11 @@ alone do not grant permission for future tasks.
 
 # Workstation chat shortcuts
 
+For important changes in this workstation, verify the changes, commit the
+relevant files and push them to the configured GitHub remote. Keep local
+settings, generated media, secrets and unrelated work out of the commit.
+Confirm the remote commit and report any failure.
+
 When the user sends these prefixes as chat text, follow these instructions.
 Use the issue supplied after the prefix or the immediately preceding issue.
 
