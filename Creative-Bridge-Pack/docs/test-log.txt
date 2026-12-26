@@ -1,0 +1,28 @@
+test_cross_project_paths (test_companion.Companion.test_cross_project_paths) ... ok
+test_disabled_app (test_companion.Companion.test_disabled_app) ... ok
+test_foreign_marker (test_companion.Companion.test_foreign_marker) ... ok
+test_job_id_no_overwrite (test_companion.Companion.test_job_id_no_overwrite) ... ok
+test_legacy_license (test_companion.Companion.test_legacy_license) ... ok
+test_manual_end_to_end (test_companion.Companion.test_manual_end_to_end) ... ok
+test_mcp_stdio (test_companion.Companion.test_mcp_stdio) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_merge_preserves_previous_toml (test_companion.Companion.test_merge_preserves_previous_toml) ... ok
+test_missing_expected_output (test_companion.Companion.test_missing_expected_output) ... ok
+test_preview_no_write (test_companion.Companion.test_preview_no_write) ... ok
+test_protected_authoritative_metadata (test_companion.Companion.test_protected_authoritative_metadata) ... ok
+test_real_mujoco (test_companion.Companion.test_real_mujoco) ... skipped 'MuJoCo not installed'
+test_refuse_duplicate_install (test_companion.Companion.test_refuse_duplicate_install) ... ok
+test_reparse_and_hardlink (test_companion.Companion.test_reparse_and_hardlink) ... ok
+test_resolve_no_ack (test_companion.Companion.test_resolve_no_ack) ... ok
+test_skill_install_no_overwrite (test_companion.Companion.test_skill_install_no_overwrite) ... ok
+test_worker_job_outputs_mock (test_companion.Companion.test_worker_job_outputs_mock) ... ok
+test_worker_mock_resolve_binding (test_companion.Companion.test_worker_mock_resolve_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.615s
+
+OK (skipped=1)

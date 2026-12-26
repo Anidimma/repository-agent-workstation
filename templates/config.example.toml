@@ -1,0 +1,43 @@
+# Generated for one trusted repository. Do not commit absolute machine paths.
+# Review ~/.codex/config.toml; any loaded legacy sandbox_mode may supersede this profile.
+default_permissions = "repo_exampleprofi"
+approval_policy = "on-request"
+
+[permissions.repo_exampleprofi]
+description = "Workspace writes with protected paths and network disabled"
+extends = ":workspace"
+
+[permissions.repo_exampleprofi.filesystem]
+# Required by the elevated Windows sandbox. Allows reads outside the workspace.
+":root" = "read"
+":minimal" = "read"
+":tmpdir" = "deny"
+":slash_tmp" = "deny"
+glob_scan_max_depth = 5
+
+[permissions.repo_exampleprofi.filesystem.":workspace_roots"]
+"." = "write"
+".git" = "read"
+".codex" = "read"
+".agents" = "read"
+".agent-runtime" = "read"
+".env" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+"**/*.pem" = "deny"
+"**/*.key" = "deny"
+"**/secrets.json" = "deny"
+
+[permissions.repo_exampleprofi.network]
+enabled = false
+
+[mcp_servers.repo_agent_exampleprofi]
+command = "C:/TRUSTED_PACKAGE/.venv/Scripts/python.exe"
+args = ["-m", "bridge.server", "--root", "C:/YOUR_REPOSITORY"]
+cwd = "C:/TRUSTED_PACKAGE"
+enabled = true
+required = false
+startup_timeout_sec = 30
+tool_timeout_sec = 1250
+enabled_tools = ["project_info", "list_project_files", "read_project_text", "blender_create_asset", "blender_inspect_asset", "blender_queue_preview", "blender_job_status", "unity_import_asset", "unity_job_status", "comfy_approved_models", "comfy_generate_texture", "comfy_job_status", "comfy_collect_texture", "comfy_cancel_queued"]
+default_tools_approval_mode = "prompt"

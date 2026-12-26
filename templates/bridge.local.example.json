@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "root": "C:/YOUR_REPOSITORY",
+  "project_id": "REPLACE_WITH_UNIQUE_ID",
+  "profile": "game",
+  "capabilities": [
+    "project",
+    "blender",
+    "unity",
+    "comfy"
+  ],
+  "blender_exe": "",
+  "unity_exe": "",
+  "unity_project": "UnityProject",
+  "timeout_seconds": 180,
+  "unity_timeout_seconds": 600,
+  "comfy": {
+    "url": "http://127.0.0.1:8191",
+    "dedicated_instance_ack": false,
+    "approved_checkpoints": []
+  }
+}

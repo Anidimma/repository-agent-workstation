@@ -1,0 +1,71 @@
+test_comfy_graph_and_history (test_workstation.Tests.test_comfy_graph_and_history) ... ok
+test_comfy_requires_dedicated_ack (test_workstation.Tests.test_comfy_requires_dedicated_ack) ... ok
+test_config_parse_and_scope (test_workstation.Tests.test_config_parse_and_scope) ... ok
+test_cross_repository_read_and_path_rejection (test_workstation.Tests.test_cross_repository_read_and_path_rejection) ... ok
+test_disabled_capability (test_workstation.Tests.test_disabled_capability) ... ok
+test_initialize_plan_is_non_mutating (test_workstation.Tests.test_initialize_plan_is_non_mutating) ... ok
+test_live_queue (test_workstation.Tests.test_live_queue) ... ok
+test_profiles_and_skill_format (test_workstation.Tests.test_profiles_and_skill_format) ... ok
+test_project_id_mismatch (test_workstation.Tests.test_project_id_mismatch) ... ok
+test_real_blender_mcp_export_and_verify (test_workstation.Tests.test_real_blender_mcp_export_and_verify) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_real_mcp_discovery_and_denial (test_workstation.Tests.test_real_mcp_discovery_and_denial) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_scene_contract (test_workstation.Tests.test_scene_contract) ... ok
+test_script_and_addon_package (test_workstation.Tests.test_script_and_addon_package) ... ok
+test_symlink_and_hardlink (test_workstation.Tests.test_symlink_and_hardlink) ... ok
+test_unity_handoff_mock (test_workstation.Tests.test_unity_handoff_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 10.086s
+
+OK
+{
+  "repository": "/tmp/tmp9gfnl97c/project-a",
+  "profile": "game",
+  "capabilities": [
+    "project",
+    "blender",
+    "unity",
+    "comfy"
+  ],
+  "skills": 91,
+  "bridge_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "apply": true,
+  "git_init": false
+}
+Ready for operator review. Open exactly this repository in a separate VS Code window. Do not trust project/config until reviewed and isolation tests pass.
+{
+  "repository": "/tmp/tmp9gfnl97c/project-b",
+  "profile": "software",
+  "capabilities": [
+    "project"
+  ],
+  "skills": 39,
+  "bridge_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "apply": true,
+  "git_init": false
+}
+Ready for operator review. Open exactly this repository in a separate VS Code window. Do not trust project/config until reviewed and isolation tests pass.
+{
+  "repository": "/tmp/tmp9gfnl97c/dry",
+  "profile": "software",
+  "capabilities": [
+    "project"
+  ],
+  "skills": 39,
+  "bridge_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "apply": false,
+  "git_init": false
+}
+REAL MCP Blender export seconds: 2.23

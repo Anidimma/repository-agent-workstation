@@ -1,0 +1,3 @@
+[submodule "davinci-resolve-lua-mcp"]
+	path = davinci-resolve-lua-mcp
+	url = https://github.com/saadk408/davinci-resolve-lua-mcp.git

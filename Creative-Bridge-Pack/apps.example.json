@@ -1,0 +1,19 @@
+{
+  "apps": {
+    "resolve": {
+      "enabled": true,
+      "python_exe": "",
+      "api_root": "",
+      "script_lib": "",
+      "project_uid": "",
+      "ack_local_project": false,
+      "allow_import": false
+    },
+    "houdini": { "enabled": false, "hython": "", "allow_geometry": false },
+    "mujoco": { "enabled": false, "python_exe": "" },
+    "cascadeur": { "enabled": true, "install_directory": "" },
+    "endorphin": { "enabled": true, "install_directory": "", "licensed_export": false },
+    "isaaclab": { "enabled": false, "install_directory": "" },
+    "deepmimic": { "enabled": false, "install_directory": "" }
+  }
+}

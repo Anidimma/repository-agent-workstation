@@ -1,0 +1,114 @@
+{
+  "objects": [
+    {
+      "name": "RA_watchtower_Stone foundation",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        4.0,
+        4.0,
+        0.3
+      ]
+    },
+    {
+      "name": "RA_watchtower_Tower",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        2.3,
+        2.3,
+        3.6
+      ]
+    },
+    {
+      "name": "RA_watchtower_Top platform",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        3.2,
+        3.2,
+        0.3
+      ]
+    },
+    {
+      "name": "RA_watchtower_Corner beam NE",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        0.24,
+        0.24,
+        0.9
+      ]
+    },
+    {
+      "name": "RA_watchtower_Corner beam NW",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        0.24,
+        0.24,
+        0.9
+      ]
+    },
+    {
+      "name": "RA_watchtower_Corner beam SE",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        0.24,
+        0.24,
+        0.9
+      ]
+    },
+    {
+      "name": "RA_watchtower_Corner beam SW",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        0.24,
+        0.24,
+        0.9
+      ]
+    },
+    {
+      "name": "RA_watchtower_Entrance",
+      "vertices": 8,
+      "faces": 6,
+      "dimensions": [
+        0.82,
+        0.1,
+        1.3
+      ]
+    },
+    {
+      "name": "RA_watchtower_Roof",
+      "vertices": 33,
+      "faces": 33,
+      "dimensions": [
+        3.8,
+        3.8,
+        1.7
+      ]
+    },
+    {
+      "name": "RA_watchtower_Pine trunk",
+      "vertices": 64,
+      "faces": 34,
+      "dimensions": [
+        0.36,
+        0.36,
+        1.4
+      ]
+    },
+    {
+      "name": "RA_watchtower_Pine crown",
+      "vertices": 33,
+      "faces": 33,
+      "dimensions": [
+        2.0,
+        2.0,
+        2.6
+      ]
+    }
+  ]
+}

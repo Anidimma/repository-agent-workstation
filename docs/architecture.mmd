@@ -1,0 +1,18 @@
+flowchart TD
+  U[User: VS Code Codex] --> C[Hosted model and local agent]
+  C --> P[Repository permission profile and approvals]
+  P --> R[Authorized repo: context, skills, source, assets]
+  P --> M[Scoped MCP stdio bridge]
+  M --> B[Blender fixed worker]
+  M --> Y[Unity verified importer]
+  M --> F[Dedicated ComfyUI REST worker]
+  B --> A[BLEND / FBX / GLB manifest]
+  A --> Y
+  F --> T[Owned PNG and manifest]
+  T --> R
+  M --> L[Job and audit log]
+  S[Separate OS identity / ACL or VM] -.-> R
+  S -.-> M
+  S -.-> B
+  S -.-> Y
+  S -.-> F

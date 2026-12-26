@@ -1,0 +1,104 @@
+{
+  "repository": "/tmp/tmp.EephRjFX04/Game",
+  "profile": "game",
+  "capabilities": [
+    "project",
+    "blender",
+    "unity",
+    "comfy"
+  ],
+  "skills": 91,
+  "bridge_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "apply": true,
+  "git_init": false
+}
+Ready for operator review. Open exactly this repository in a separate VS Code window. Do not trust project/config until reviewed and isolation tests pass.
+{
+  "project": "/tmp/tmp.EephRjFX04/Game",
+  "server": "creative_agent_85906ba35a3d",
+  "apply": true,
+  "enabled_apps": [
+    "resolve",
+    "cascadeur",
+    "endorphin"
+  ],
+  "files": [
+    "/tmp/tmp.EephRjFX04/Game/.codex/creative-bridge.local.json",
+    "/tmp/tmp.EephRjFX04/Game/.codex/config.toml",
+    "/tmp/tmp.EephRjFX04/Game/.codex/creative-bridge-config.backup.toml",
+    "/tmp/tmp.EephRjFX04/Game/.gitignore"
+  ],
+  "skills_to_copy": [
+    "/tmp/tmp.EephRjFX04/Game/.agents/skills/creative-pipeline",
+    "/tmp/tmp.EephRjFX04/Game/.agents/skills/legacy-animation",
+    "/tmp/tmp.EephRjFX04/Game/.agents/skills/physical-simulation",
+    "/tmp/tmp.EephRjFX04/Game/.agents/skills/resolve-media"
+  ],
+  "existing_skills_skipped": [],
+  "note": "Existing policy and core server preserved. No applications installed."
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{
+  "tools": [
+    "project_info",
+    "list_project_files",
+    "read_project_text",
+    "blender_create_asset",
+    "blender_inspect_asset",
+    "blender_queue_preview",
+    "blender_job_status",
+    "unity_import_asset",
+    "unity_job_status",
+    "comfy_approved_models",
+    "comfy_generate_texture",
+    "comfy_job_status",
+    "comfy_collect_texture",
+    "comfy_cancel_queued"
+  ],
+  "project": {
+    "meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"project_id\": \"85906ba35a3d4eb98c95411cea30b1a1\",\n  \"root\": \"/tmp/tmp.EephRjFX04/Game\",\n  \"enabled\": [\n    \"blender\",\n    \"comfy\",\n    \"project\",\n    \"unity\"\n  ],\n  \"blender_configured\": false,\n  \"unity_configured\": false,\n  \"comfy_configured\": false,\n  \"isolation\": \"Bridge checks project paths; process-level isolation must be enforced by the operator.\"\n}",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{
+  "tools": [
+    "creative_info",
+    "creative_queue_handoff",
+    "creative_job_status",
+    "resolve_project_status",
+    "resolve_import_media",
+    "houdini_status",
+    "houdini_create_geometry",
+    "mujoco_status",
+    "mujoco_simulate_pendulum"
+  ],
+  "project": {
+    "meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"project_id\": \"85906ba35a3d4eb98c95411cea30b1a1\",\n  \"base_capabilities\": [\n    \"project\",\n    \"blender\",\n    \"unity\",\n    \"comfy\"\n  ],\n  \"apps\": {\n    \"resolve\": {\n      \"enabled\": true,\n      \"mode\": \"bounded API worker\"\n    },\n    \"houdini\": {\n      \"enabled\": false,\n      \"mode\": \"bounded API worker\"\n    },\n    \"mujoco\": {\n      \"enabled\": false,\n      \"mode\": \"bounded API worker\"\n    },\n    \"cascadeur\": {\n      \"enabled\": true,\n      \"mode\": \"operator handoff\"\n    },\n    \"endorphin\": {\n      \"enabled\": true,\n      \"mode\": \"operator handoff\"\n    },\n    \"isaaclab\": {\n      \"enabled\": false,\n      \"mode\": \"operator handoff\"\n    },\n    \"deepmimic\": {\n      \"enabled\": false,\n      \"mode\": \"operator handoff\"\n    }\n  },\n  \"workspace\": \"CreativeWorkspace/Jobs\",\n  \"isolation\": \"Logical project boundary only; validate OS-level restrictions\"\n}",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

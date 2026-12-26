@@ -1,0 +1,1972 @@
+[
+  {
+    "id": "software-architecture",
+    "group": "software",
+    "title": "Software architecture",
+    "trigger": "design or revise application architecture",
+    "tools": "repo file inspection, Git read, Mermaid",
+    "inputs": "requirements, system boundaries, scale/security targets",
+    "steps": [
+      "Inventory components and trust boundaries",
+      "Compare two viable patterns and their costs",
+      "Trace data and failure paths",
+      "Record selected architecture and ADR"
+    ],
+    "validation": [
+      "Verify component edges against code and label assumptions",
+      "Check quality attributes and dependencies"
+    ],
+    "output": "architecture document, ADR, diagram source",
+    "example": "Design an architecture for this existing repository and document decisions."
+  },
+  {
+    "id": "full-stack-development",
+    "group": "software",
+    "title": "Full-stack development",
+    "trigger": "implement a vertical feature across UI and API",
+    "tools": "authorized editor, local build/test commands",
+    "inputs": "user flow, API contract, stack versions",
+    "steps": [
+      "Trace existing request and persistence paths",
+      "Define contract and error states",
+      "Implement smallest end-to-end slice",
+      "Add migration only after review"
+    ],
+    "validation": [
+      "Run contract and integration tests",
+      "Check auth, empty/loading/error UI states"
+    ],
+    "output": "working feature, tests, diff",
+    "example": "Implement a searchable project catalogue from API to UI."
+  },
+  {
+    "id": "frontend-development",
+    "group": "software",
+    "title": "Frontend development",
+    "trigger": "create or revise an original UI",
+    "tools": "repo editor, approved browser test",
+    "inputs": "design brief, viewport, accessibility constraints",
+    "steps": [
+      "Inspect design tokens and components",
+      "Design semantic hierarchy and responsive layout",
+      "Implement real interactions and accessible controls",
+      "Inspect rendered result"
+    ],
+    "validation": [
+      "Keyboard navigation and responsive smoke tests",
+      "Check visual clipping and contrast"
+    ],
+    "output": "UI code, test evidence",
+    "example": "Build an accessible dashboard for this application."
+  },
+  {
+    "id": "backend-development",
+    "group": "software",
+    "title": "Backend development",
+    "trigger": "implement services or data processing",
+    "tools": "repo editor, local test runner",
+    "inputs": "business rules, persistence, auth",
+    "steps": [
+      "Find service boundaries and transaction model",
+      "Define validation and consistent errors",
+      "Implement isolated service logic",
+      "Add observability without secrets"
+    ],
+    "validation": [
+      "Test valid, invalid, concurrent and failure cases",
+      "Verify authorization"
+    ],
+    "output": "service implementation, tests",
+    "example": "Implement project-scoped backend task creation."
+  },
+  {
+    "id": "api-development",
+    "group": "software",
+    "title": "API development",
+    "trigger": "design or modify API endpoints",
+    "tools": "repo editor, local API test",
+    "inputs": "resource model, versioning, auth, schemas",
+    "steps": [
+      "Inspect routes and clients",
+      "Specify request/response and status codes",
+      "Implement authentication and validation",
+      "Update API docs and clients"
+    ],
+    "validation": [
+      "Test authorization, schema, pagination and errors",
+      "Verify backwards compatibility"
+    ],
+    "output": "endpoint, OpenAPI/docs, tests",
+    "example": "Add a paginated asset search endpoint."
+  },
+  {
+    "id": "python-development",
+    "group": "software",
+    "title": "Python development",
+    "trigger": "write maintainable Python code",
+    "tools": "Python interpreter, unittest/pytest if present",
+    "inputs": "Python version, dependency constraints",
+    "steps": [
+      "Inspect pyproject/requirements and style",
+      "Use typed functions and explicit error paths",
+      "Keep I/O isolated and avoid global state",
+      "Add focused unit tests"
+    ],
+    "validation": [
+      "Compile and run configured tests",
+      "Check platform paths and exception behavior"
+    ],
+    "output": "Python source and tests",
+    "example": "Write a Python asset manifest validator."
+  },
+  {
+    "id": "csharp-development",
+    "group": "software",
+    "title": "C# development",
+    "trigger": "write C# code or .NET modules",
+    "tools": "dotnet or Unity compiler where authorized",
+    "inputs": "runtime version, API contract",
+    "steps": [
+      "Inspect project SDK/assemblies",
+      "Define classes, interfaces and nullability",
+      "Implement bounded resource handling",
+      "Add tests or Unity compile validation"
+    ],
+    "validation": [
+      "Use correct build target",
+      "Check null cases and compiler diagnostics"
+    ],
+    "output": "C# source, compile report",
+    "example": "Implement a pure C# inventory domain class."
+  },
+  {
+    "id": "cpp-development",
+    "group": "software",
+    "title": "C++ development",
+    "trigger": "implement C++ code or native module",
+    "tools": "approved compiler/CMake",
+    "inputs": "language standard, ABI, lifetime requirements",
+    "steps": [
+      "Inspect CMake and compiler target",
+      "Design RAII ownership and interfaces",
+      "Implement without unsafe lifetime assumptions",
+      "Add bounded input tests"
+    ],
+    "validation": [
+      "Compile with warnings",
+      "Run available sanitizers and unit tests"
+    ],
+    "output": "C++ sources, build results",
+    "example": "Implement a C++20 manifest parser interface."
+  },
+  {
+    "id": "javascript-development",
+    "group": "software",
+    "title": "JavaScript development",
+    "trigger": "write or refactor JavaScript",
+    "tools": "Node or browser, configured lint/test",
+    "inputs": "runtime target, module style",
+    "steps": [
+      "Inspect package and runtime",
+      "Implement pure logic and UI/event boundaries",
+      "Validate async errors and cancellation",
+      "Add tests"
+    ],
+    "validation": [
+      "Run lint/tests and syntax checks",
+      "Verify browser compatibility"
+    ],
+    "output": "JS source, tests",
+    "example": "Refactor state management without changing behaviour."
+  },
+  {
+    "id": "typescript-development",
+    "group": "software",
+    "title": "TypeScript development",
+    "trigger": "write typed TS code",
+    "tools": "tsc and project test runner",
+    "inputs": "tsconfig, strictness, API data",
+    "steps": [
+      "Inspect existing types and narrowing",
+      "Define precise interfaces and discriminated unions",
+      "Validate untrusted runtime data",
+      "Add typed tests"
+    ],
+    "validation": [
+      "Run tsc noEmit and tests",
+      "Avoid unjustified any"
+    ],
+    "output": "TS code, type checks",
+    "example": "Add typed workflow execution status models."
+  },
+  {
+    "id": "sql-development",
+    "group": "software",
+    "title": "SQL development",
+    "trigger": "design queries, schemas or migrations",
+    "tools": "approved local database/tests",
+    "inputs": "DB version, schema, integrity rules",
+    "steps": [
+      "Inspect schema and explain assumptions",
+      "Write parameterized queries",
+      "Plan reversible migrations and indices",
+      "Use test database not production"
+    ],
+    "validation": [
+      "Test nulls, duplicates, constraint and query plan",
+      "Review rollback"
+    ],
+    "output": "SQL scripts, schema notes",
+    "example": "Design an indexed project asset catalogue."
+  },
+  {
+    "id": "powershell-development",
+    "group": "software",
+    "title": "PowerShell development",
+    "trigger": "automate Windows tasks",
+    "tools": "PowerShell in authorized project",
+    "inputs": "Windows version, paths, dry-run requirements",
+    "steps": [
+      "Use parameter binding and literal paths",
+      "Add explicit -Apply gate and stop-on-error",
+      "Avoid global changes and unsafe quoting",
+      "Handle exit codes and log summaries"
+    ],
+    "validation": [
+      "Test dry-run and paths with spaces",
+      "Check idempotency"
+    ],
+    "output": "PS script, usage",
+    "example": "Write a read-only installed tool discovery script."
+  },
+  {
+    "id": "code-review",
+    "group": "software",
+    "title": "Code review",
+    "trigger": "review diff and identify defects",
+    "tools": "git diff/status, local tests",
+    "inputs": "change intent, baseline and standards",
+    "steps": [
+      "Read diff and impacted call paths",
+      "Prioritize correctness/security/regression",
+      "Check tests and edge cases",
+      "Report findings with file/line and evidence"
+    ],
+    "validation": [
+      "Separate observed issue from suspicion",
+      "Do not claim unrun tests"
+    ],
+    "output": "review findings, improvement plan",
+    "example": "Review current changes for correctness and security."
+  },
+  {
+    "id": "debugging",
+    "group": "software",
+    "title": "Debugging",
+    "trigger": "investigate a reproducible defect",
+    "tools": "logs, local debugger/tests",
+    "inputs": "error, reproduction, expected behaviour",
+    "steps": [
+      "Reproduce minimally",
+      "Isolate failing component using evidence",
+      "Form one hypothesis and test it",
+      "Patch root cause rather than suppress error"
+    ],
+    "validation": [
+      "Re-run original reproduction and regression cases",
+      "Record unknowns"
+    ],
+    "output": "fix and evidence",
+    "example": "Investigate why this gallery renders zero values."
+  },
+  {
+    "id": "refactoring",
+    "group": "software",
+    "title": "Refactoring",
+    "trigger": "improve structure without behaviour change",
+    "tools": "repo editor, tests, diff",
+    "inputs": "existing behaviour, constraints",
+    "steps": [
+      "Capture behavioural baseline",
+      "Identify coupling and duplication",
+      "Refactor in small reversible steps",
+      "Keep public contracts stable"
+    ],
+    "validation": [
+      "Run pre/post tests, compare outputs",
+      "Check diff for unrelated changes"
+    ],
+    "output": "refactored code, test report",
+    "example": "Extract reusable storage logic without changing behaviour."
+  },
+  {
+    "id": "automated-testing",
+    "group": "software",
+    "title": "Automated testing",
+    "trigger": "add or improve tests",
+    "tools": "project test runner",
+    "inputs": "acceptance criteria, fixture strategy",
+    "steps": [
+      "Map risks to test levels",
+      "Write deterministic isolated fixtures",
+      "Test success, invalid inputs and failures",
+      "Document commands"
+    ],
+    "validation": [
+      "Run real tests",
+      "Distinguish skipped, mock and integration results"
+    ],
+    "output": "test suite and report",
+    "example": "Create tests for approval and cross-repository rejection."
+  },
+  {
+    "id": "performance-optimization",
+    "group": "software",
+    "title": "Performance optimization",
+    "trigger": "investigate speed or memory bottlenecks",
+    "tools": "profilers, repeatable benchmarks",
+    "inputs": "baseline, dataset, hardware constraints",
+    "steps": [
+      "Measure baseline and identify bottleneck",
+      "Propose targeted optimization",
+      "Implement with correctness guard",
+      "Measure same scenario"
+    ],
+    "validation": [
+      "Report before/after units, environment and variance",
+      "Check regressions"
+    ],
+    "output": "benchmark/data, optimization",
+    "example": "Measure and reduce local mind-map load time."
+  },
+  {
+    "id": "technical-documentation",
+    "group": "software",
+    "title": "Technical documentation",
+    "trigger": "create accurate user/developer docs",
+    "tools": "repo inspection, docs source",
+    "inputs": "audience, version, runnable commands",
+    "steps": [
+      "Inspect actual implementation and tests",
+      "Define prerequisites and examples",
+      "Document errors and limits",
+      "Separate measured vs planned claims"
+    ],
+    "validation": [
+      "Verify commands or mark unrun",
+      "Review links, paths, headings"
+    ],
+    "output": "README, guide, API notes",
+    "example": "Document setup from a clean clone."
+  },
+  {
+    "id": "blender-3d-modelling",
+    "group": "blender",
+    "title": "3D modelling",
+    "trigger": "create original geometric objects",
+    "tools": "blender_create_asset, blender_inspect_asset",
+    "inputs": "asset ID, dimensions, silhouette, polygon budget",
+    "steps": [
+      "Design primitive or mesh plan",
+      "Use bounded scene spec for primitives",
+      "For complex mesh, propose reviewed Blender script in approved isolated environment",
+      "Export and inspect"
+    ],
+    "validation": [
+      "Verify object count, bounds, transforms, normals and target format"
+    ],
+    "output": "BLEND/FBX/GLB, mesh report",
+    "example": "Create an original stylized watchtower from geometric parts."
+  },
+  {
+    "id": "blender-procedural-modelling",
+    "group": "blender",
+    "title": "Procedural modelling",
+    "trigger": "generate repeatable geometry from parameters",
+    "tools": "Blender structured primitives or reviewed scripts",
+    "inputs": "seed, shape parameters, bounds",
+    "steps": [
+      "Define deterministic parameter contract",
+      "Plan repetitions and resource cap",
+      "Generate sample via structured primitives or reviewed script",
+      "Save provenance/seed"
+    ],
+    "validation": [
+      "Repeat seed, check mesh counts and bounds",
+      "Verify no uncontrolled growth"
+    ],
+    "output": "scene, param spec, exports",
+    "example": "Generate a repeatable courtyard layout within 30 objects."
+  },
+  {
+    "id": "blender-character-creation",
+    "group": "blender",
+    "title": "Character creation",
+    "trigger": "design original game character assets",
+    "tools": "Blender, reviewed character workflow",
+    "inputs": "original reference, silhouette, proportions, rig target",
+    "steps": [
+      "Create proportion and silhouette plan",
+      "Block out major volumes",
+      "Propose topology/UV/rig workflow for advanced work",
+      "Validate asset handoff"
+    ],
+    "validation": [
+      "Check character identity, scale, topology and intended rig",
+      "Confirm original provenance"
+    ],
+    "output": "character design and blockout; advanced work after approval",
+    "example": "Design an original armoured forest guardian."
+  },
+  {
+    "id": "blender-environment-creation",
+    "group": "blender",
+    "title": "Environment creation",
+    "trigger": "build a coherent original environment",
+    "tools": "blender_create_asset, inspector, Unity queue",
+    "inputs": "layout, dimensions, mood, asset budget",
+    "steps": [
+      "Map traversable spaces and scale",
+      "Design reusable modular pieces",
+      "Generate bounded scene with named collections",
+      "Export by asset/scene contract"
+    ],
+    "validation": [
+      "Verify footprint, geometry counts and collision plan",
+      "Review camera composition"
+    ],
+    "output": "environment blockout, manifest",
+    "example": "Build an original coastal village blockout."
+  },
+  {
+    "id": "blender-hard-surface",
+    "group": "blender",
+    "title": "Hard-surface modelling",
+    "trigger": "model manufactured objects",
+    "tools": "Blender primitives/reviewed scripts",
+    "inputs": "dimensions, silhouette, manufacturing logic",
+    "steps": [
+      "Break into functional components",
+      "Block out silhouette and mechanical joints",
+      "Plan bevels and normals",
+      "Export distinct meshes"
+    ],
+    "validation": [
+      "Inspect scale, hard edges, shading and poly count"
+    ],
+    "output": "hard-surface source and exports",
+    "example": "Create a fictional mechanical console blockout."
+  },
+  {
+    "id": "blender-sculpting",
+    "group": "blender",
+    "title": "Sculpting workflows",
+    "trigger": "plan sculpt detail and retopology",
+    "tools": "Blender reviewed sculpt workflow",
+    "inputs": "reference, form, detail and remesh budget",
+    "steps": [
+      "Create primary-form blockout",
+      "Plan secondary/tertiary forms",
+      "Use operator-reviewed sculpt/remesh steps",
+      "Plan retopology separate from sculpt"
+    ],
+    "validation": [
+      "Check silhouette first, topology, poly budget and normal bake"
+    ],
+    "output": "sculpt plan and validated source, if tool available",
+    "example": "Plan an original creature sculpt and retopology."
+  },
+  {
+    "id": "blender-uv-mapping",
+    "group": "blender",
+    "title": "UV mapping",
+    "trigger": "unwrap and pack meshes",
+    "tools": "Blender reviewed scripts/editor",
+    "inputs": "mesh, texel density, atlas size",
+    "steps": [
+      "Inspect topology and seam candidates",
+      "Plan UV islands and distortion limits",
+      "Execute reviewed unwrap/pack operation",
+      "Document tiling vs unique UV"
+    ],
+    "validation": [
+      "Check overlap policy, stretching and consistent texel density"
+    ],
+    "output": "UV report/mesh if supported",
+    "example": "Prepare modular wall UVs for a 1K atlas."
+  },
+  {
+    "id": "blender-materials",
+    "group": "blender",
+    "title": "Material creation",
+    "trigger": "create original materials",
+    "tools": "Blender structured RGB or reviewed shader scripts",
+    "inputs": "palette, roughness, PBR channels",
+    "steps": [
+      "Choose appropriate shader model and palette",
+      "Apply named material slots",
+      "For PBR textures verify color vs noncolor slots",
+      "Preview lighting"
+    ],
+    "validation": [
+      "Inspect material assignments, channel conventions and appearance"
+    ],
+    "output": "material spec, scene exports",
+    "example": "Create distinct stone, timber and roof materials."
+  },
+  {
+    "id": "blender-texturing",
+    "group": "blender",
+    "title": "Texturing",
+    "trigger": "apply and validate textures",
+    "tools": "Comfy broker, Blender reviewed material script",
+    "inputs": "approved image, UVs, color space",
+    "steps": [
+      "Check texture manifest and dimensions",
+      "Plan UV repeat and material slots",
+      "Apply approved image via reviewed script",
+      "Verify packaged or relative texture references"
+    ],
+    "validation": [
+      "Check no missing paths, color space, seams and appearance"
+    ],
+    "output": "texture/material package",
+    "example": "Apply original generated stone to wall asset."
+  },
+  {
+    "id": "blender-geometry-nodes",
+    "group": "blender",
+    "title": "Geometry Nodes",
+    "trigger": "design procedural node networks",
+    "tools": "Blender node API via reviewed script",
+    "inputs": "node group contract, geometry budget",
+    "steps": [
+      "Specify group inputs/outputs",
+      "Design node graph with deterministic seed and constraints",
+      "Build reviewed script or node diagram",
+      "Bake/export only when needed"
+    ],
+    "validation": [
+      "Check topology and instances across edge settings",
+      "Measure node evaluation"
+    ],
+    "output": "node graph source, tests if executed",
+    "example": "Design a modular fence generator."
+  },
+  {
+    "id": "blender-rigging",
+    "group": "blender",
+    "title": "Rigging",
+    "trigger": "design armatures and weights",
+    "tools": "Blender reviewed rig script",
+    "inputs": "mesh, skeleton target, naming",
+    "steps": [
+      "Define hierarchy and rest pose",
+      "Plan bones and constraints",
+      "Bind and inspect weights through approved tool",
+      "Create basic deformation test"
+    ],
+    "validation": [
+      "Verify weights normalize, transforms and pose extremes",
+      "Check Unity import"
+    ],
+    "output": "rig spec/source, validation",
+    "example": "Plan a humanoid rig with organized bone naming."
+  },
+  {
+    "id": "blender-animation",
+    "group": "blender",
+    "title": "Animation",
+    "trigger": "create or plan original motion",
+    "tools": "Blender reviewed animation script",
+    "inputs": "rig, FPS, duration, key poses",
+    "steps": [
+      "Specify timing and movement beats",
+      "Plan interpolations and transitions",
+      "Keyframe authorized objects",
+      "Export named clips"
+    ],
+    "validation": [
+      "Check playback, duration, loop seam, transform channels"
+    ],
+    "output": "animation clips/source",
+    "example": "Animate an original rotating door mechanism."
+  },
+  {
+    "id": "blender-lighting",
+    "group": "blender",
+    "title": "Lighting",
+    "trigger": "set up original scene lighting",
+    "tools": "Blender scene tools, reviewed lighting script",
+    "inputs": "mood, exposure, render budget",
+    "steps": [
+      "Establish key/fill/rim strategy",
+      "Position lights and choose power/color",
+      "Use low-resolution preview before costly render",
+      "Document exposure"
+    ],
+    "validation": [
+      "Inspect shadows, contrast and readability",
+      "Check render resources"
+    ],
+    "output": "lighting settings, preview evidence",
+    "example": "Light this original tower for a dusk scene."
+  },
+  {
+    "id": "blender-camera",
+    "group": "blender",
+    "title": "Camera configuration",
+    "trigger": "frame 3D scenes",
+    "tools": "blender_create_asset camera or reviewed script",
+    "inputs": "subject, viewpoint, FOV, output ratio",
+    "steps": [
+      "Choose composition and focal point",
+      "Position and aim camera",
+      "Plan focal length and clipping",
+      "Validate visible bounds"
+    ],
+    "validation": [
+      "Check subject not clipped, correct camera and aspect"
+    ],
+    "output": "camera configuration, scene",
+    "example": "Frame a low-poly courtyard for review."
+  },
+  {
+    "id": "blender-rendering",
+    "group": "blender",
+    "title": "Rendering",
+    "trigger": "render or plan a scene",
+    "tools": "Blender render command only with approval",
+    "inputs": "engine, resolution, samples, hardware",
+    "steps": [
+      "Inspect scene and estimate resource use",
+      "Plan small preview and confirm cost",
+      "Request expensive render approval",
+      "Capture actual output and timings"
+    ],
+    "validation": [
+      "Validate image exists and render log",
+      "Distinguish preview from final"
+    ],
+    "output": "rendered image if approved, settings/log",
+    "example": "Prepare a 512px preview before full rendering."
+  },
+  {
+    "id": "blender-asset-optimization",
+    "group": "blender",
+    "title": "Asset optimization",
+    "trigger": "reduce mesh/render cost",
+    "tools": "blender_inspect_asset, reviewed scripts",
+    "inputs": "target polycount, platform, quality",
+    "steps": [
+      "Measure mesh stats and material slots",
+      "Identify redundant geometry",
+      "Plan decimation/LOD avoiding silhouette loss",
+      "Compare exports and target engine"
+    ],
+    "validation": [
+      "Report before/after counts and dimensions",
+      "Verify normals and UVs"
+    ],
+    "output": "optimized exports, report",
+    "example": "Reduce a modular asset's mesh budget."
+  },
+  {
+    "id": "blender-game-ready-asset",
+    "group": "blender",
+    "title": "Game-ready assets",
+    "trigger": "prepare 3D assets for runtime",
+    "tools": "Blender bridge, Unity import",
+    "inputs": "unit scale, axis, pivot, collision/LOD",
+    "steps": [
+      "Define runtime asset contract",
+      "Generate source and validate mesh",
+      "Export selected objects with manifest",
+      "Queue approved target import"
+    ],
+    "validation": [
+      "Check scale, pivot, materials, collision plan and GUIDs"
+    ],
+    "output": "BLEND/FBX/GLB, manifest, target import",
+    "example": "Prepare a modular gate for Unity."
+  },
+  {
+    "id": "blender-asset-export",
+    "group": "blender",
+    "title": "Asset export",
+    "trigger": "export assets with reproducible metadata",
+    "tools": "blender_create_asset, blender_inspect_asset",
+    "inputs": "formats, destination, transform",
+    "steps": [
+      "Verify selected mesh and identifiers",
+      "Export interoperable formats in fresh asset folder",
+      "Record filenames and hashes",
+      "Inspect output"
+    ],
+    "validation": [
+      "Confirm file headers, counts and manifest hashes",
+      "Import target if available"
+    ],
+    "output": "interchange package, manifest",
+    "example": "Export an original asset to FBX and GLB."
+  },
+  {
+    "id": "unity-game-architecture",
+    "group": "unity",
+    "title": "Game architecture",
+    "trigger": "design Unity project systems",
+    "tools": "repo editor, Unity project inspection",
+    "inputs": "Unity version, core loop, target platform",
+    "steps": [
+      "Inspect assemblies and existing scene organization",
+      "Define data/services/component boundaries",
+      "Plan scene loading and dependencies",
+      "Document ADR"
+    ],
+    "validation": [
+      "Check testability, reference cycles and platform compatibility"
+    ],
+    "output": "architecture, C# skeleton if approved",
+    "example": "Design a modular Unity RPG architecture."
+  },
+  {
+    "id": "unity-scene-creation",
+    "group": "unity",
+    "title": "Scene creation",
+    "trigger": "build an authorized Unity scene",
+    "tools": "unity_import_asset, Unity Editor approved scripts",
+    "inputs": "scene objective, hierarchy, assets",
+    "steps": [
+      "Verify Unity project/version",
+      "Plan hierarchy and required assets",
+      "Queue verified asset import or reviewed scene script",
+      "Save a new scene without altering active scene"
+    ],
+    "validation": [
+      "Check scene exists and opens",
+      "Verify references and camera"
+    ],
+    "output": "Unity scene/prefab if executed",
+    "example": "Create a playable courtyard demonstration scene."
+  },
+  {
+    "id": "unity-prefab-creation",
+    "group": "unity",
+    "title": "Prefab creation",
+    "trigger": "create reusable Unity prefab",
+    "tools": "Unity import bridge or reviewed Editor API",
+    "inputs": "model, components, variants",
+    "steps": [
+      "Inspect imported model and materials",
+      "Plan prefab hierarchy and components",
+      "Create new prefab via authorized Editor",
+      "Preserve metadata"
+    ],
+    "validation": [
+      "Check asset GUID, instances, missing references"
+    ],
+    "output": "prefab, validation",
+    "example": "Create a reusable watchtower prefab."
+  },
+  {
+    "id": "unity-gameplay-programming",
+    "group": "unity",
+    "title": "Gameplay programming",
+    "trigger": "implement original game mechanic",
+    "tools": "Codex C# editor, Unity tests",
+    "inputs": "gameplay rules, inputs, state",
+    "steps": [
+      "Trace existing player/object state",
+      "Define behaviour and state transitions",
+      "Implement C# component/data",
+      "Add EditMode/PlayMode tests"
+    ],
+    "validation": [
+      "Compile and playtest actual mechanic",
+      "Verify failure/reset cases"
+    ],
+    "output": "C# implementation and tests",
+    "example": "Implement a timed puzzle mechanism."
+  },
+  {
+    "id": "unity-character-controllers",
+    "group": "unity",
+    "title": "Character controllers",
+    "trigger": "implement character movement",
+    "tools": "C# and Unity play tests",
+    "inputs": "input system, locomotion, camera",
+    "steps": [
+      "Inspect input package and existing controller",
+      "Define movement/jump/ground states",
+      "Write controller matching character model",
+      "Test slopes and frame independence"
+    ],
+    "validation": [
+      "Compile",
+      "Exercise input, grounding and movement speed"
+    ],
+    "output": "controller, tests",
+    "example": "Create an original third-person movement controller."
+  },
+  {
+    "id": "unity-enemy-ai",
+    "group": "unity",
+    "title": "Enemy AI",
+    "trigger": "design enemy behaviour",
+    "tools": "C# Unity scripts, tests",
+    "inputs": "state diagram, perception, navmesh",
+    "steps": [
+      "Design patrol/alert/chase/return states",
+      "Separate sensing and decision logic",
+      "Implement bounded updates",
+      "Test state transitions"
+    ],
+    "validation": [
+      "Check transitions, navigation failures and performance"
+    ],
+    "output": "AI scripts, state diagram",
+    "example": "Design a fictional sentry enemy behaviour."
+  },
+  {
+    "id": "unity-combat",
+    "group": "unity",
+    "title": "Combat systems",
+    "trigger": "implement fictional game combat mechanics",
+    "tools": "C# Unity scripts, tests",
+    "inputs": "damage rules, cooldown, animation signals",
+    "steps": [
+      "Define attack state and hit detection abstractions",
+      "Implement damage interfaces and cooldowns",
+      "Connect to animation safely",
+      "Add simulation tests"
+    ],
+    "validation": [
+      "Verify balance rules, cooldown, duplicate hits and reset"
+    ],
+    "output": "combat scripts, tests",
+    "example": "Implement fictional melee game mechanics."
+  },
+  {
+    "id": "unity-inventory",
+    "group": "unity",
+    "title": "Inventory systems",
+    "trigger": "design item and inventory functionality",
+    "tools": "C# Unity scripting, tests",
+    "inputs": "item schema, capacity, sorting",
+    "steps": [
+      "Define immutable item definition and mutable inventory state",
+      "Implement add/remove/stack",
+      "Connect UI events",
+      "Test serialization"
+    ],
+    "validation": [
+      "Test capacity, duplicate stacks, missing items and save/load"
+    ],
+    "output": "domain models, UI hookup",
+    "example": "Build a data-driven inventory and equipment system."
+  },
+  {
+    "id": "unity-quests",
+    "group": "unity",
+    "title": "Quest systems",
+    "trigger": "design quests and progression",
+    "tools": "C# Unity scripts, data assets",
+    "inputs": "quest states, objectives, rewards",
+    "steps": [
+      "Define quest schema and dependency conditions",
+      "Implement state transitions",
+      "Wire objective events",
+      "Persist progress"
+    ],
+    "validation": [
+      "Check repeatability, invalid transitions and dependencies"
+    ],
+    "output": "quest model, tests",
+    "example": "Implement a quest system with branching objectives."
+  },
+  {
+    "id": "unity-dialogue",
+    "group": "unity",
+    "title": "Dialogue systems",
+    "trigger": "implement original conversations",
+    "tools": "Unity C#, data assets",
+    "inputs": "speaker, branching, localization",
+    "steps": [
+      "Define dialogue node and choice schema",
+      "Implement traversal and condition evaluation",
+      "Add UI/localization hooks",
+      "Test loops and endings"
+    ],
+    "validation": [
+      "Verify reachable nodes, choice effects and text wrapping"
+    ],
+    "output": "dialogue scripts, data",
+    "example": "Create a branching conversation for an original merchant."
+  },
+  {
+    "id": "unity-physics",
+    "group": "unity",
+    "title": "Physics",
+    "trigger": "configure physical interactions",
+    "tools": "Unity C#, scene/play tests",
+    "inputs": "colliders, units, layers",
+    "steps": [
+      "Inspect fixed timestep and collision matrix",
+      "Choose appropriate Rigidbody/collider",
+      "Implement forces/events",
+      "Test extremes"
+    ],
+    "validation": [
+      "Check tunnelling, jitter, layers, deterministic assumptions"
+    ],
+    "output": "components, test scene",
+    "example": "Configure physics for movable puzzle crates."
+  },
+  {
+    "id": "unity-user-interface",
+    "group": "unity",
+    "title": "Unity UI",
+    "trigger": "build game HUD or menus",
+    "tools": "Unity UI Toolkit/uGUI according to project",
+    "inputs": "input, device, design direction",
+    "steps": [
+      "Identify UI system and event model",
+      "Plan screens/flow and states",
+      "Implement binding and responsive layout",
+      "Add navigation tests"
+    ],
+    "validation": [
+      "Verify scaling, keyboard/controller, empty states"
+    ],
+    "output": "UI assets/scripts, screenshots if available",
+    "example": "Create a settings menu with working controls."
+  },
+  {
+    "id": "unity-animation-controllers",
+    "group": "unity",
+    "title": "Animation controllers",
+    "trigger": "build Animator state flows",
+    "tools": "Unity Editor API reviewed, C#",
+    "inputs": "clips, transitions, conditions",
+    "steps": [
+      "Inspect animation rig and clips",
+      "Design states and blend transitions",
+      "Create reviewed controller config",
+      "Integrate gameplay signals"
+    ],
+    "validation": [
+      "Check transitions, loop and missing clips",
+      "Playtest"
+    ],
+    "output": "controller, state diagram",
+    "example": "Design walk/run/jump Animator controller."
+  },
+  {
+    "id": "unity-particle-systems",
+    "group": "unity",
+    "title": "Particle systems",
+    "trigger": "create original game effects",
+    "tools": "Unity ParticleSystem reviewed editor scripts",
+    "inputs": "effect brief, budget, lifetime",
+    "steps": [
+      "Define effect timing and emission",
+      "Choose material, shape and lifetime",
+      "Set bounded particle counts",
+      "Test in target scene"
+    ],
+    "validation": [
+      "Check fill rate, performance and visibility"
+    ],
+    "output": "VFX prefab, spec",
+    "example": "Create a stylized magic dust effect."
+  },
+  {
+    "id": "unity-terrain",
+    "group": "unity",
+    "title": "Terrain generation",
+    "trigger": "design terrain and placement",
+    "tools": "Unity Terrain API reviewed scripts",
+    "inputs": "heightmap parameters, size, seed",
+    "steps": [
+      "Define height/biome constraints",
+      "Plan deterministic noise and placement",
+      "Build or import terrain assets",
+      "Test traversability"
+    ],
+    "validation": [
+      "Check tile seams, heights, collision and budget"
+    ],
+    "output": "terrain generation plan/source",
+    "example": "Design a small island terrain."
+  },
+  {
+    "id": "unity-shaders",
+    "group": "unity",
+    "title": "Shader development",
+    "trigger": "implement original shaders",
+    "tools": "Unity shader graph/HLSL reviewed project",
+    "inputs": "render pipeline, target GPU",
+    "steps": [
+      "Identify built-in/URP/HDRP pipeline",
+      "Define inputs and shading model",
+      "Implement compatible shader",
+      "Test material variants"
+    ],
+    "validation": [
+      "Compile shaders and check fallback/performance"
+    ],
+    "output": "shader source, materials",
+    "example": "Create an original stylized surface shader."
+  },
+  {
+    "id": "unity-multiplayer",
+    "group": "unity",
+    "title": "Multiplayer foundations",
+    "trigger": "design networking game architecture",
+    "tools": "Unity approved network stack, tests",
+    "inputs": "session model, authority, latency",
+    "steps": [
+      "Identify installed networking framework",
+      "Design authoritative state and replication",
+      "Implement small isolated feature",
+      "Test disconnect and validation"
+    ],
+    "validation": [
+      "Check authority, reconnect, latency and security assumptions"
+    ],
+    "output": "network design, tests",
+    "example": "Design a local multiplayer lobby flow."
+  },
+  {
+    "id": "unity-performance",
+    "group": "unity",
+    "title": "Performance profiling",
+    "trigger": "measure Unity performance",
+    "tools": "Unity Profiler, build logs",
+    "inputs": "scene, hardware, target fps",
+    "steps": [
+      "Capture baseline CPU/GPU and allocations",
+      "Identify bottlenecks",
+      "Propose specific optimisation",
+      "Repeat comparable run"
+    ],
+    "validation": [
+      "Report frame time units and hardware",
+      "Check visual regressions"
+    ],
+    "output": "profiling report, measured change",
+    "example": "Profile the demo courtyard scene."
+  },
+  {
+    "id": "unity-game-testing",
+    "group": "unity",
+    "title": "Automated game testing",
+    "trigger": "test Unity behaviours",
+    "tools": "Unity Test Framework if installed",
+    "inputs": "feature acceptance criteria, scene",
+    "steps": [
+      "Choose EditMode vs PlayMode",
+      "Build deterministic fixtures",
+      "Test expected and error states",
+      "Capture result XML/logs"
+    ],
+    "validation": [
+      "Verify tests actually ran under correct version",
+      "List skips"
+    ],
+    "output": "tests, result report",
+    "example": "Test an inventory and scene loader."
+  },
+  {
+    "id": "unity-build-management",
+    "group": "unity",
+    "title": "Build management",
+    "trigger": "produce reviewed game builds",
+    "tools": "Unity CLI reviewed build command",
+    "inputs": "target platform, scenes, version",
+    "steps": [
+      "Inspect build settings and installed modules",
+      "Plan output directory and tests",
+      "Request approval for build",
+      "Capture logs and version"
+    ],
+    "validation": [
+      "Verify player artifact and smoke launch when possible",
+      "No publishing"
+    ],
+    "output": "build artifact/report",
+    "example": "Build a Windows development player after approval."
+  },
+  {
+    "id": "comfy-workflow-creation",
+    "group": "comfy",
+    "title": "Workflow creation",
+    "trigger": "design valid ComfyUI graphs",
+    "tools": "Comfy API, approved model inventory",
+    "inputs": "generation goal, models, inputs, constraints",
+    "steps": [
+      "Map node dependencies and tensor types",
+      "Build API-format JSON based on installed nodes",
+      "Use bounded stock recipe for execution or leave other graphs for review",
+      "Save graph source"
+    ],
+    "validation": [
+      "Validate node schemas and references, no untrusted nodes",
+      "Verify actual queue result"
+    ],
+    "output": "workflow JSON, test report",
+    "example": "Design a small original texture generation workflow."
+  },
+  {
+    "id": "comfy-workflow-optimization",
+    "group": "comfy",
+    "title": "Workflow optimization",
+    "trigger": "reduce generation time or memory",
+    "tools": "system stats, job receipts",
+    "inputs": "baseline graph, model, GPU",
+    "steps": [
+      "Inspect graph and memory-heavy stages",
+      "Compare steps/resolution/batch/caching",
+      "Change one variable",
+      "Measure same prompt/seed"
+    ],
+    "validation": [
+      "Report speed, memory and quality tradeoffs",
+      "no invented benchmarks"
+    ],
+    "output": "optimized graph, results",
+    "example": "Optimize a 512px test workflow."
+  },
+  {
+    "id": "comfy-model-discovery",
+    "group": "comfy",
+    "title": "Model discovery",
+    "trigger": "identify available approved checkpoints",
+    "tools": "comfy_approved_models, operator inventory",
+    "inputs": "model family/goal, local inventory",
+    "steps": [
+      "Query only approved available models",
+      "Check runtime compatibility and licensing",
+      "Match model to task",
+      "Never download automatically"
+    ],
+    "validation": [
+      "Confirm exact file name and model format",
+      "Label unsupported"
+    ],
+    "output": "model selection table",
+    "example": "Find available approved checkpoint for a stone texture."
+  },
+  {
+    "id": "comfy-image-generation",
+    "group": "comfy",
+    "title": "Image generation",
+    "trigger": "generate original still image",
+    "tools": "comfy_generate_texture, status, collect",
+    "inputs": "original prompt, dimensions, approved checkpoint",
+    "steps": [
+      "Choose compatible model and prompt",
+      "Set bounded resolution/seed/steps",
+      "Request GPU approval",
+      "Poll owned job and collect"
+    ],
+    "validation": [
+      "Verify actual image, manifest and intended concept",
+      "No unapproved style copying"
+    ],
+    "output": "image, workflow, receipt",
+    "example": "Generate an original stylized forest texture."
+  },
+  {
+    "id": "comfy-video-generation",
+    "group": "comfy",
+    "title": "Video generation",
+    "trigger": "design original video generation workflow",
+    "tools": "ComfyUI custom graph review, approved external worker",
+    "inputs": "model family, duration, fps, resolution, GPU cap",
+    "steps": [
+      "Inspect locally installed video model/vae",
+      "Calculate frames and memory constraints",
+      "Design shortest diagnostic graph",
+      "Request separate approval for validated heavy job"
+    ],
+    "validation": [
+      "Check frame count, temporal consistency and elapsed time",
+      "Current stock bridge does not execute video"
+    ],
+    "output": "workflow plan/test procedure; actual video only through authorized compatible tool",
+    "example": "Design a two-second Wan test workflow."
+  },
+  {
+    "id": "comfy-texture-generation",
+    "group": "comfy",
+    "title": "Texture generation",
+    "trigger": "generate original material textures",
+    "tools": "comfy_generate_texture, status, collect",
+    "inputs": "surface, dimensions, repeat pattern, PBR intent",
+    "steps": [
+      "Specify original texture and avoid lighting baked into albedo",
+      "Choose approved checkpoint and 512px test",
+      "Submit bounded graph after approval",
+      "Collect and inspect visual seams"
+    ],
+    "validation": [
+      "Check resolution, tiling, file hash and intended channel",
+      "Do not claim PBR maps from albedo alone"
+    ],
+    "output": "texture manifest, prompt, receipt",
+    "example": "Generate an original weathered stone albedo concept."
+  },
+  {
+    "id": "comfy-reference-conditioning",
+    "group": "comfy",
+    "title": "Reference conditioning",
+    "trigger": "design conditioning with approved references",
+    "tools": "ComfyUI graph inspection, authorized input files",
+    "inputs": "user-provided reference, model support",
+    "steps": [
+      "Verify reference belongs to project and rights",
+      "Identify conditioning node/model requirements",
+      "Plan strength and comparison",
+      "Use reviewed graph not stock broker if unsupported"
+    ],
+    "validation": [
+      "Check identity and composition drift",
+      "verify source rights and output provenance"
+    ],
+    "output": "conditioning plan and comparison",
+    "example": "Plan reference conditioning for an original character."
+  },
+  {
+    "id": "comfy-character-consistency",
+    "group": "comfy",
+    "title": "Character consistency",
+    "trigger": "maintain original character across generations",
+    "tools": "Comfy graph review, reference assets",
+    "inputs": "approved character sheet, identity attributes",
+    "steps": [
+      "Extract stable visual attributes",
+      "Specify consistent seed/reference/conditioning",
+      "Design controlled variations",
+      "Assess drift"
+    ],
+    "validation": [
+      "Compare skin tone, proportions, hairstyle and costume",
+      "reject identity drift"
+    ],
+    "output": "character consistency guide, test matrix",
+    "example": "Design a consistent original character prompt set."
+  },
+  {
+    "id": "comfy-environment-generation",
+    "group": "comfy",
+    "title": "Environment generation",
+    "trigger": "design original environments and textures",
+    "tools": "Comfy broker or reviewed graph",
+    "inputs": "setting, composition, scale, palette",
+    "steps": [
+      "Define scene mood and perspective",
+      "Plan reference/texture prompts",
+      "Use small approved still generation",
+      "Organize outputs by scene"
+    ],
+    "validation": [
+      "Check art direction and scale",
+      "distinguish concept from 3D-ready asset"
+    ],
+    "output": "concepts, prompt/manifest",
+    "example": "Generate an original atmospheric forest concept."
+  },
+  {
+    "id": "comfy-inpainting",
+    "group": "comfy",
+    "title": "Inpainting",
+    "trigger": "plan localized image revision",
+    "tools": "ComfyUI graph review",
+    "inputs": "user-owned image, mask, model",
+    "steps": [
+      "Verify image and mask paths in project",
+      "Choose compatible inpaint node/model",
+      "Keep masked change bounded",
+      "Request approval before execution"
+    ],
+    "validation": [
+      "Compare unmasked areas and edge quality",
+      "report stock bridge limitation"
+    ],
+    "output": "reviewed workflow plan and output if supported",
+    "example": "Plan an inpaint correction on a user-owned texture."
+  },
+  {
+    "id": "comfy-upscaling",
+    "group": "comfy",
+    "title": "Upscaling",
+    "trigger": "plan image enhancement",
+    "tools": "ComfyUI upscaler review",
+    "inputs": "input dimensions, output target, model",
+    "steps": [
+      "Check original resolution and desired scale",
+      "Choose available upscaler",
+      "Plan tiling and memory",
+      "Execute only reviewed approved graph"
+    ],
+    "validation": [
+      "Verify output dimensions and artifact changes",
+      "preserve original"
+    ],
+    "output": "upscale workflow/test report",
+    "example": "Plan a 2x upscale of an original material image."
+  },
+  {
+    "id": "comfy-workflow-debugging",
+    "group": "comfy",
+    "title": "Workflow debugging",
+    "trigger": "investigate failed workflows",
+    "tools": "owned history, graph source, logs",
+    "inputs": "error, node ID, dependency versions",
+    "steps": [
+      "Read owned error and exact node class",
+      "Trace input/output types and model locations",
+      "Create smallest reproducer",
+      "Fix and validate"
+    ],
+    "validation": [
+      "Use actual node/error evidence",
+      "no blind install or retry"
+    ],
+    "output": "diagnostic, corrected graph",
+    "example": "Explain a workflow shape mismatch and minimal test."
+  },
+  {
+    "id": "comfy-memory-optimization",
+    "group": "comfy",
+    "title": "Memory optimization",
+    "trigger": "avoid GPU out-of-memory problems",
+    "tools": "resource monitoring, workflow analysis",
+    "inputs": "VRAM/RAM, model architecture, frame size",
+    "steps": [
+      "Estimate weight and activation pressure",
+      "Inspect simultaneous jobs",
+      "Reduce batch/resolution/frame count and offload as supported",
+      "Benchmark one change"
+    ],
+    "validation": [
+      "Track peak memory if available and runtime",
+      "no assumed GPU capability"
+    ],
+    "output": "resource plan, measured log",
+    "example": "Plan a low-VRAM diagnostic render."
+  },
+  {
+    "id": "comfy-gpu-resource-management",
+    "group": "comfy",
+    "title": "GPU resource management",
+    "trigger": "coordinate heavy generation workloads",
+    "tools": "nvidia-smi read only, owned Comfy jobs",
+    "inputs": "available GPU, current users, budget",
+    "steps": [
+      "Inspect telemetry without changing jobs",
+      "Schedule single GPU job and define cost limit",
+      "Request approval",
+      "Monitor and request owned pending cancellation if needed"
+    ],
+    "validation": [
+      "Report actual utilisation and completion",
+      "no global interrupt"
+    ],
+    "output": "resource plan, execution receipts",
+    "example": "Schedule approved texture generation while avoiding Blender render."
+  },
+  {
+    "id": "comfy-batch-generation",
+    "group": "comfy",
+    "title": "Batch generation",
+    "trigger": "generate organized variants",
+    "tools": "bounded Comfy broker, asset manifest",
+    "inputs": "variant list, total budget, seed policy",
+    "steps": [
+      "Design a small variant matrix",
+      "Limit one queued image per approved request",
+      "Review each result before another",
+      "Collect unique IDs"
+    ],
+    "validation": [
+      "Check total jobs, outputs and reproducibility",
+      "avoid unbounded loops"
+    ],
+    "output": "variant catalogue, manifests",
+    "example": "Generate three original material variations one at a time."
+  },
+  {
+    "id": "comfy-asset-organization",
+    "group": "comfy",
+    "title": "Asset organization",
+    "trigger": "catalogue generated media",
+    "tools": "owned job output collection, project files",
+    "inputs": "job IDs, naming/provenance",
+    "steps": [
+      "Retrieve only project-owned results",
+      "Collect via validated output tool",
+      "Record prompt/seed/checkpoint and hashes",
+      "Update asset catalogue"
+    ],
+    "validation": [
+      "Check paths and duplicates, no cross-project copying"
+    ],
+    "output": "asset catalogue, manifests",
+    "example": "Organize generated textures by asset ID."
+  },
+  {
+    "id": "game-design-documents",
+    "group": "creative",
+    "title": "Game design documents",
+    "trigger": "create original game documentation",
+    "tools": "project documents, diagrams",
+    "inputs": "genre, audience, pillars, constraints",
+    "steps": [
+      "Define player fantasy/core loop",
+      "Specify mechanics, progression and scope",
+      "Define art/audio direction and MVP",
+      "Write testable acceptance criteria"
+    ],
+    "validation": [
+      "Check coherence, originality and dependencies"
+    ],
+    "output": "GDD, MVP backlog",
+    "example": "Design an original exploration game with a clear core loop."
+  },
+  {
+    "id": "original-game-concept",
+    "group": "creative",
+    "title": "Original game concept",
+    "trigger": "ideate novel playable games",
+    "tools": "project context, brainstorming",
+    "inputs": "genre, platform, audience",
+    "steps": [
+      "Generate distinct concept directions",
+      "Choose one with differentiating mechanics",
+      "Define sample interaction and constraints",
+      "Plan playable prototype"
+    ],
+    "validation": [
+      "Evaluate feasibility and originality",
+      "avoid copying existing game assets"
+    ],
+    "output": "concept pitch, prototype plan",
+    "example": "Create an original puzzle combat concept."
+  },
+  {
+    "id": "world-building",
+    "group": "creative",
+    "title": "World-building",
+    "trigger": "design original fictional settings",
+    "tools": "project context, documents",
+    "inputs": "tone, geography, history, constraints",
+    "steps": [
+      "Define world rules and cultures",
+      "Map geography/conflict and resources",
+      "Build timeline and location relationships",
+      "Check consistency"
+    ],
+    "validation": [
+      "Review contradictions and originality",
+      "link to gameplay/story"
+    ],
+    "output": "world bible, map source",
+    "example": "Design a fictional forest kingdom and its factions."
+  },
+  {
+    "id": "character-design",
+    "group": "creative",
+    "title": "Character design",
+    "trigger": "design original characters",
+    "tools": "project context, Blender blockout plan",
+    "inputs": "role, personality, visual brief",
+    "steps": [
+      "Develop silhouette and personality",
+      "Define costume, palette and motivations",
+      "Specify turnaround and gameplay constraints",
+      "Plan original asset pipeline"
+    ],
+    "validation": [
+      "Check design consistency, readability and original provenance"
+    ],
+    "output": "character sheet specification",
+    "example": "Design a fictional guardian with distinct visual language."
+  },
+  {
+    "id": "story-creation",
+    "group": "creative",
+    "title": "Story creation",
+    "trigger": "create original narratives",
+    "tools": "project documents",
+    "inputs": "themes, audience, length",
+    "steps": [
+      "Define premise and character arcs",
+      "Outline conflict and turning points",
+      "Draft scene sequence",
+      "Check continuity and stakes"
+    ],
+    "validation": [
+      "Review causality, tone and originality"
+    ],
+    "output": "story outline, scene list",
+    "example": "Outline an original fantasy adventure narrative."
+  },
+  {
+    "id": "screenwriting",
+    "group": "creative",
+    "title": "Screenwriting",
+    "trigger": "write original screenplay material",
+    "tools": "project context, text editor",
+    "inputs": "scene purpose, cast, format",
+    "steps": [
+      "Identify scene objective and conflict",
+      "Write action/dialogue within original setting",
+      "Ensure subtext and pacing",
+      "Check continuity"
+    ],
+    "validation": [
+      "Review timing, character voice and scene transitions"
+    ],
+    "output": "script pages/scene draft",
+    "example": "Write a short original opening scene."
+  },
+  {
+    "id": "storyboarding",
+    "group": "creative",
+    "title": "Storyboarding",
+    "trigger": "plan visual sequences",
+    "tools": "story docs, diagrams",
+    "inputs": "scene script, duration, shot constraints",
+    "steps": [
+      "Break into beats and shots",
+      "Specify framing/movement/subject",
+      "Plan timing and transitions",
+      "Include asset dependencies"
+    ],
+    "validation": [
+      "Verify sequence continuity and shot durations",
+      "no unsupported generated video claims"
+    ],
+    "output": "shot list, storyboard descriptions",
+    "example": "Storyboard a 20-second original arrival scene."
+  },
+  {
+    "id": "architecture-diagrams",
+    "group": "architecture",
+    "title": "Architecture diagrams",
+    "trigger": "represent real systems visually",
+    "tools": "repo context, Mermaid/Draw.io source",
+    "inputs": "system boundaries, components, audience",
+    "steps": [
+      "Identify key entities and relationships",
+      "Choose appropriate diagram type",
+      "Create readable editable source",
+      "Label trust and data flows"
+    ],
+    "validation": [
+      "Check relationships against source and render if available"
+    ],
+    "output": "diagram source, explanation",
+    "example": "Draw the repository's component architecture."
+  },
+  {
+    "id": "c4-diagrams",
+    "group": "architecture",
+    "title": "C4 diagrams",
+    "trigger": "create context/container/component diagrams",
+    "tools": "Mermaid/PlantUML, repo inspection",
+    "inputs": "system scope and actual components",
+    "steps": [
+      "Define users and external systems",
+      "Identify containers and responsibilities",
+      "Add component detail only where useful",
+      "Label protocols and boundaries"
+    ],
+    "validation": [
+      "Cross-check every component against files",
+      "avoid invented services"
+    ],
+    "output": "C4 source and assumptions",
+    "example": "Generate context and container diagrams for this repo."
+  },
+  {
+    "id": "uml-diagrams",
+    "group": "architecture",
+    "title": "UML diagrams",
+    "trigger": "model object structure and relationships",
+    "tools": "PlantUML/Mermaid, code inspection",
+    "inputs": "classes, relationships, purpose",
+    "steps": [
+      "Inspect classes/interfaces",
+      "Distinguish composition/association",
+      "Draw relevant methods and dependencies",
+      "Keep scope readable"
+    ],
+    "validation": [
+      "Compare diagram with actual signatures and relationships"
+    ],
+    "output": "UML source",
+    "example": "Create a class diagram of inventory models."
+  },
+  {
+    "id": "sequence-diagrams",
+    "group": "architecture",
+    "title": "Sequence diagrams",
+    "trigger": "show interaction order",
+    "tools": "Mermaid/PlantUML, code tracing",
+    "inputs": "scenario, participants, failure cases",
+    "steps": [
+      "Trace request flow",
+      "Identify boundaries and message payloads",
+      "Add alternative error paths",
+      "Label async steps"
+    ],
+    "validation": [
+      "Verify order against source and logs",
+      "note assumptions"
+    ],
+    "output": "sequence diagram source",
+    "example": "Diagram approval to asset import sequence."
+  },
+  {
+    "id": "infrastructure-diagrams",
+    "group": "architecture",
+    "title": "Infrastructure diagrams",
+    "trigger": "design deployment and trust boundaries",
+    "tools": "IaC inspection, diagram source",
+    "inputs": "environment, networks, service dependencies",
+    "steps": [
+      "Inventory workloads and networks",
+      "Map zones and ingress/egress",
+      "Label identity/data paths",
+      "Show failure or recovery paths"
+    ],
+    "validation": [
+      "Validate against IaC and provider docs",
+      "avoid invented topology"
+    ],
+    "output": "infrastructure diagram, notes",
+    "example": "Map a local-first service deployment."
+  },
+  {
+    "id": "mind-maps",
+    "group": "architecture",
+    "title": "Mind maps",
+    "trigger": "organize concepts and plans",
+    "tools": "text/Mermaid; verified MindMap Studio adapter if available",
+    "inputs": "central objective and topics",
+    "steps": [
+      "Group concepts into a hierarchy",
+      "Add dependencies and outcomes",
+      "Export compatible source only once format verified",
+      "Preserve project provenance"
+    ],
+    "validation": [
+      "Check coverage, hierarchy and no unrelated context"
+    ],
+    "output": "mind map markdown/Mermaid",
+    "example": "Create a learning mind map for Unity development."
+  },
+  {
+    "id": "architecture-decision-records",
+    "group": "architecture",
+    "title": "Architectural decision records",
+    "trigger": "record technical choices",
+    "tools": "Documentation/Decisions.md",
+    "inputs": "decision, options, constraints, evidence",
+    "steps": [
+      "State problem and context",
+      "Compare options with tradeoffs",
+      "Record decision and consequences",
+      "Define revisit conditions"
+    ],
+    "validation": [
+      "Distinguish facts from assumptions",
+      "link evidence"
+    ],
+    "output": "ADR",
+    "example": "Document why MCP bridges are scoped per project."
+  },
+  {
+    "id": "project-planning",
+    "group": "architecture",
+    "title": "Project planning",
+    "trigger": "create actionable project plan",
+    "tools": "repo documentation, task list",
+    "inputs": "objectives, resources, constraints",
+    "steps": [
+      "Break outcome into milestones",
+      "Define dependencies and acceptance criteria",
+      "Estimate cautiously with risks",
+      "Assign next actions"
+    ],
+    "validation": [
+      "Check coverage and sequence",
+      "update progress from actual results"
+    ],
+    "output": "roadmap, backlog",
+    "example": "Plan an MVP game asset pipeline."
+  },
+  {
+    "id": "git-operations",
+    "group": "devops",
+    "title": "Git operations",
+    "trigger": "review and manage version control",
+    "tools": "git status/diff/log; approved writes",
+    "inputs": "branch, intent, repo root",
+    "steps": [
+      "Verify current root and branch",
+      "Inspect worktree/diff",
+      "Plan focused changes and tests",
+      "Ask before committing or pushing"
+    ],
+    "validation": [
+      "Review staged scope and diff check",
+      "preserve user changes"
+    ],
+    "output": "reviewable changes, proposed commit",
+    "example": "Review changes and prepare a logical commit without pushing."
+  },
+  {
+    "id": "ci-cd",
+    "group": "devops",
+    "title": "CI/CD",
+    "trigger": "design or modify delivery pipeline",
+    "tools": "repo pipeline files, local tests",
+    "inputs": "repository host, build targets, secrets policy",
+    "steps": [
+      "Inspect pipeline and environment",
+      "Design build/test/artifact stages",
+      "Gate deployment and secrets",
+      "Add YAML with version-pinned actions where supported"
+    ],
+    "validation": [
+      "Validate syntax and test commands",
+      "never deploy without approval"
+    ],
+    "output": "pipeline source, runbook",
+    "example": "Design a CI pipeline for a Unity build."
+  },
+  {
+    "id": "docker",
+    "group": "devops",
+    "title": "Docker",
+    "trigger": "containerize authorized project",
+    "tools": "Dockerfile/Compose; Docker CLI approval",
+    "inputs": "base image, ports, volume scope",
+    "steps": [
+      "Inspect app dependencies",
+      "Design least-privilege image and scoped mounts",
+      "Write reproducible Dockerfile",
+      "Plan health check"
+    ],
+    "validation": [
+      "Build only on approval",
+      "inspect image and no host-root socket mounts"
+    ],
+    "output": "Dockerfile, compose, tests",
+    "example": "Containerize this local API with read-only shared assets."
+  },
+  {
+    "id": "kubernetes",
+    "group": "devops",
+    "title": "Kubernetes",
+    "trigger": "design or test K8s configuration",
+    "tools": "kubectl read-only context, local manifests",
+    "inputs": "cluster context, namespaces, workload",
+    "steps": [
+      "Verify current cluster and namespace",
+      "Write deployment/services with resource limits",
+      "Plan RBAC/network policy",
+      "Validate dry-run"
+    ],
+    "validation": [
+      "No apply without approval",
+      "inspect manifest schemas and rollout plan"
+    ],
+    "output": "K8s manifests, validation",
+    "example": "Design a namespace-scoped test deployment."
+  },
+  {
+    "id": "terraform",
+    "group": "devops",
+    "title": "Terraform",
+    "trigger": "design infrastructure as code",
+    "tools": "Terraform validate/plan only with approval",
+    "inputs": "provider versions, state location, environments",
+    "steps": [
+      "Inspect module and state boundary",
+      "Write scoped resources and variables",
+      "Validate formatting/schema",
+      "Review plan with user before apply"
+    ],
+    "validation": [
+      "Check destructive changes and credentials",
+      "no apply/destroy automatically"
+    ],
+    "output": "Terraform code, plan report",
+    "example": "Design a reusable VNet module."
+  },
+  {
+    "id": "cloud-engineering",
+    "group": "devops",
+    "title": "Cloud engineering",
+    "trigger": "plan cloud architecture and deployment",
+    "tools": "official provider docs, approved cloud tools",
+    "inputs": "provider, regions, budget, identity",
+    "steps": [
+      "Identify constraints and service alternatives",
+      "Design network/identity and backup",
+      "Estimate resource cost qualitatively or from verified pricing",
+      "Plan deployment"
+    ],
+    "validation": [
+      "Check least privilege and data residency",
+      "no provisioning without approval"
+    ],
+    "output": "cloud design, decision matrix",
+    "example": "Design an isolated development environment."
+  },
+  {
+    "id": "infrastructure-automation",
+    "group": "devops",
+    "title": "Infrastructure automation",
+    "trigger": "automate repeatable system operations",
+    "tools": "PowerShell/Python/Ansible authorized",
+    "inputs": "target inventory, desired state, rollback",
+    "steps": [
+      "Validate scope and inventory",
+      "Implement idempotent dry-run",
+      "Add safe apply gates and logging",
+      "Document rollback"
+    ],
+    "validation": [
+      "Test in disposable environment",
+      "verify no broad privilege"
+    ],
+    "output": "automation scripts, test report",
+    "example": "Automate repository environment discovery."
+  },
+  {
+    "id": "security-reviews",
+    "group": "quality",
+    "title": "Security review",
+    "trigger": "audit project and tools",
+    "tools": "repo review, local static tools",
+    "inputs": "threat model, data scope, dependencies",
+    "steps": [
+      "Map trust boundaries and attack surface",
+      "Review auth, paths, secrets and tool inputs",
+      "Reproduce safe negative tests",
+      "Prioritize findings"
+    ],
+    "validation": [
+      "Distinguish verified vulnerabilities from risks",
+      "no exploit against unrelated systems"
+    ],
+    "output": "security report, controls",
+    "example": "Audit this agent bridge for cross-repository isolation."
+  },
+  {
+    "id": "release-management",
+    "group": "devops",
+    "title": "Release management",
+    "trigger": "prepare a reviewable release",
+    "tools": "Git read, build/test tools",
+    "inputs": "version, release scope, changelog",
+    "steps": [
+      "Inspect baseline and changes",
+      "Run required tests",
+      "Prepare version notes and artifact hashes",
+      "Request approval before tags/push/publish"
+    ],
+    "validation": [
+      "Verify artifact opens and test evidence",
+      "include limitations"
+    ],
+    "output": "release notes, artifacts, checklist",
+    "example": "Prepare v0.2 release notes and validation."
+  },
+  {
+    "id": "dependency-management",
+    "group": "devops",
+    "title": "Dependency management",
+    "trigger": "review/install dependencies responsibly",
+    "tools": "package manifests and approved manager",
+    "inputs": "runtime constraints, licenses, lockfile",
+    "steps": [
+      "Inspect existing dependencies",
+      "Evaluate security/license and compatibility",
+      "Propose pin/update",
+      "Install only after approval"
+    ],
+    "validation": [
+      "Run tests and inspect lockfile diff",
+      "report unverified vulnerabilities"
+    ],
+    "output": "dependency proposal, lockfile if approved",
+    "example": "Evaluate an MCP SDK update."
+  },
+  {
+    "id": "technical-auditing",
+    "group": "quality",
+    "title": "Technical auditing",
+    "trigger": "evaluate system compliance and evidence",
+    "tools": "repo read, audit logs, tests",
+    "inputs": "scope, control requirements, evidence",
+    "steps": [
+      "Define audit objective and criteria",
+      "Collect relevant project evidence",
+      "Evaluate control design and actual operation",
+      "Document gaps and actions"
+    ],
+    "validation": [
+      "Tie each finding to evidence",
+      "distinguish untested controls"
+    ],
+    "output": "audit report, remediation plan",
+    "example": "Audit repository permissions and execution logs."
+  },
+  {
+    "id": "quality-assurance",
+    "group": "quality",
+    "title": "Quality assurance",
+    "trigger": "verify requested implementation",
+    "tools": "tests, docs, artifact inspection",
+    "inputs": "acceptance criteria, environment",
+    "steps": [
+      "Map requirements to verification",
+      "Run feasible unit/integration/negative tests",
+      "Check edge cases and regression",
+      "Report remaining tests"
+    ],
+    "validation": [
+      "Record real vs mocked vs not run",
+      "no false pass"
+    ],
+    "output": "QA matrix, logs, blockers",
+    "example": "Validate the Blender-to-Unity integration plan."
+  },
+  {
+    "id": "cross-application-pipeline",
+    "group": "quality",
+    "title": "Cross-application pipeline",
+    "trigger": "coordinate Blender, Unity, ComfyUI handoffs",
+    "tools": "project_info, Blender tools, Unity tools, Comfy tools",
+    "inputs": "goal, current project ID, asset specs, approvals",
+    "steps": [
+      "Read context and check active app projects",
+      "Create and inspect new asset",
+      "Generate owned texture only after GPU approval",
+      "Queue Unity import and verify final artifacts"
+    ],
+    "validation": [
+      "Verify asset hash, scale, file existence, owned job IDs and Unity result",
+      "stop on mismatch"
+    ],
+    "output": "handoff manifest, execution evidence, updates",
+    "example": "Create an original tower, export to Unity, collect approved texture and document results."
+  }
+]

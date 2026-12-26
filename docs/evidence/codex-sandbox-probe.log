@@ -1,0 +1,4 @@
+bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted
+
+
+NOT VERIFIED: Codex could not start the named sandbox profile. Do not treat isolation as passed.

@@ -1,0 +1,398 @@
+[
+  {
+    "name": "project_info",
+    "description": "Return identity and enabled application capabilities for this one project.",
+    "inputSchema": {
+      "properties": {},
+      "title": "project_infoArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "list_project_files",
+    "description": "List approved project-relative directory; sensitive/runtime paths and symlinks excluded.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "default": ".",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "title": "list_project_filesArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Result",
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "list_project_filesOutput",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "read_project_text",
+    "description": "Read a project-relative UTF-8 file up to 200KB; no secrets, junctions or cross-repo paths.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "read_project_textArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blender_create_asset",
+    "description": "Create original Blender primitive scene and .blend/.fbx/.glb exports. Objects: unique name, kind cube/sphere/cone/cylinder/plane/torus, optional location, scale, rotation degrees, RGB color, collection. Max 80. New asset ID only; never overwrites. Human approval requested by Codex.",
+    "inputSchema": {
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "camera": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Camera"
+        }
+      },
+      "required": [
+        "asset_id",
+        "objects"
+      ],
+      "title": "blender_create_assetArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blender_inspect_asset",
+    "description": "Reopen a generated Blender file with autoexec disabled and return mesh metrics.",
+    "inputSchema": {
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id"
+      ],
+      "title": "blender_inspect_assetArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blender_queue_preview",
+    "description": "Queue structured live Blender preview for manual application in currently saved authorized scene. Does not save the scene.",
+    "inputSchema": {
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Objects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "objects"
+      ],
+      "title": "blender_queue_previewArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "blender_job_status",
+    "description": "Inspect status of a locally owned live-preview job.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "blender_job_statusArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "unity_import_asset",
+    "description": "Import verified generated FBX into configured Unity project and create new prefab and demo scene. Queue for human-operated live Editor, or run trusted batch mode with explicit approval.",
+    "inputSchema": {
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "queue",
+          "enum": [
+            "queue",
+            "batch"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id"
+      ],
+      "title": "unity_import_assetArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "unity_job_status",
+    "description": "Read an owned Unity import job result.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "unity_job_statusArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "comfy_approved_models",
+    "description": "List operator-approved checkpoints actually available on this project's dedicated ComfyUI worker.",
+    "inputSchema": {
+      "properties": {},
+      "title": "comfy_approved_modelsArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "comfy_generate_texture",
+    "description": "Submit bounded one-image stock-node text-to-image recipe. Requires explicit Codex approval; no arbitrary custom nodes or global queue operations.",
+    "inputSchema": {
+      "properties": {
+        "checkpoint": {
+          "title": "Checkpoint",
+          "type": "string"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "negative": {
+          "default": "",
+          "title": "Negative",
+          "type": "string"
+        },
+        "width": {
+          "default": 512,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 512,
+          "title": "Height",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 16,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 1,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "checkpoint",
+        "prompt"
+      ],
+      "title": "comfy_generate_textureArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "comfy_job_status",
+    "description": "Check only a prompt ID submitted by this repository.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "comfy_job_statusArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "comfy_collect_texture",
+    "description": "Copy validated owned PNG outputs to new generated-texture asset folder.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "comfy_collect_textureArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "comfy_cancel_queued",
+    "description": "Request deletion of this project's queued job only; does not interrupt another running job.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "comfy_cancel_queuedArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  }
+]
