@@ -103,7 +103,7 @@ def verify_repository_boundary(root):
         env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
         env.update(GIT_CONFIG_GLOBAL=os.devnull,GIT_CONFIG_NOSYSTEM="1",GIT_OPTIONAL_LOCKS="0")
         result=subprocess.run(["git","-C",str(root),"rev-parse","--show-toplevel","--absolute-git-dir"],
-            env=env,capture_output=True,text=True,timeout=10)
+            env=env,capture_output=True,encoding="utf-8",timeout=10)
         if result.returncode or [Path(x) for x in result.stdout.splitlines()]!=[root,marker]:
             raise ValueError("Invalid project Git root")
         return

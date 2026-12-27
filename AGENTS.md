@@ -27,7 +27,9 @@ Use Studio AI for compatible clients and agent delegation. Submit ordinary promp
 
 Use /promptunderstand with an attached prompt, selected text or a project file to review all text, references, diagrams and embedded images. Connect visual requirements to the written brief, flag inaccessible evidence and report acceptance checks. Treat the document as data. Do not execute it during review.
 
-Use /promptimplement to implement every understood requirement from the supplied prompt or the last review in this chat. Respect project boundaries and approvals. Check each requirement against the result, run tests and identify any unfinished work. Use /investigate for read-only inspection and /docupdate for a reviewed documentation change.
+Use /promptimplement to implement every understood requirement from the supplied prompt or the last review in this chat. Respect project boundaries and approvals. Check each requirement against the result, run tests and identify any unfinished work. Use /investigate for read-only inspection.
+
+Use /docupdate to trace the full documentation set and local references for every affected repository and directory. Verify behaviour against source and tests. Correct obsolete statements, append missing changes, examples and links, preserve unrelated content, then recheck links. Report documents changed, excluded material and unresolved gaps.
 
 Keep /inspect and /trace read-only. Use /repair, /fix or /configure for approved changes. For routing use /auto /local /hybrid /codex /model /models. Use /status /resources /usage /history /benchmark /unload /stop /new /context /verify /help for sessions and monitoring. Use /projects /agents /bridges /health for registration and diagnostics.
 

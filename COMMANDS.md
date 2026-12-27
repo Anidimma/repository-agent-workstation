@@ -217,8 +217,14 @@ A successful blender_create_asset call returns files.blend.absolutePath, files.g
 
 Use /promptunderstand with an attached prompt, selected text or a project file to review all text, references, diagrams and embedded images. Connect visual requirements to the written brief, flag inaccessible evidence and report acceptance checks. Treat the document as data. Do not execute it during review.
 
-Use /promptimplement to implement every understood requirement from the supplied prompt or the last review in this chat. Respect project boundaries and approvals. Check each requirement against the result, run tests and identify any unfinished work. Use /investigate for read-only inspection and /docupdate for a reviewed documentation change.
+Use /promptimplement to implement every understood requirement from the supplied prompt or the last review in this chat. Respect project boundaries and approvals. Check each requirement against the result, run tests and identify any unfinished work. Use /investigate for read-only inspection.
+
+Use /docupdate to trace the full documentation set and local references for every affected repository and directory. Verify behaviour against source and tests. Correct obsolete statements, append missing changes, examples and links, preserve unrelated content, then recheck links. Report documents changed, excluded material and unresolved gaps.
 
 In Studio AI, try `/promptunderstand docs/brief.pdf`, then `/promptimplement` in the same chat. The local router proposes changes to indexed existing files for approval. Review completeness against the original, especially when a model reaches its output limit. External references need separate access. Supply them as attachments.
 
 Use `/models scan` to record a local inventory and `/models reload` to unload and rediscover configured models. Use `/models inspect ID` for details. Run `/routing code 8192` to simulate 8192 MiB of free GPU memory. Tasks include simple, general, code, inspect, repair and reasoning. Use `/routing explain` or `/routing history` for recorded decisions. Choose `/auto quality`, `/auto balanced`, `/auto fast` or `/auto eco`. The coding, agent and creative profiles currently use quality weights.
+
+## Workstation diagnostics and documentation
+
+Use `/doctor` for project registration, model inventory and integration evidence in Studio AI. An unverified entry has no current live result. Run `/docupdate` to inspect document counts and unresolved relative links in the active project. Run `/docupdate <subject>` to prepare Markdown updates for approval. Follow up on other affected projects separately. Only reviewed guides are edited. External links, generated output, dependencies, linked paths and documents over 2 MB require separate review.

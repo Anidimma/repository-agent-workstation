@@ -76,3 +76,7 @@ with an explicit apps file for changes, and `-Repair` for relocation.
 Application workers receive closed standard input so a Blender subprocess cannot block on the MCP transport. The export worker explicitly saves uncompressed .blend assets to preserve the BLENDER file signature expected by the verifier. This can increase file size. Run the repository tests with Blender on the test process PATH to exercise real export, inspection and the mock Unity handoff.
 
 Blender MCP returns an absolutePath for each saved file under Assets/Generated/<asset_id>/. The on-disk manifest keeps portable relative paths.
+
+## Provisioning verification
+
+The core initializer now generates COMMANDS.md when absent and checks bridge root identity, MCP registration, selected skills and guidance before writing .agent-runtime/provisioning.json. Existing policies are retained. This is a structural certificate. Use tools/mcp_probe.py to validate project_info and test each required application separately. Preview -Repair first and apply only after review.

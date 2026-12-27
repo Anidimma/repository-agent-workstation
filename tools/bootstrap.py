@@ -220,13 +220,27 @@ def repair(args):
             raise
     print("Repair complete.")
 
+def certify(root,profile,selected):
+    """Verify outputs without launching applications or trusting generated commands."""
+    import tomllib
+    cfg=json.loads(safe(root,'.codex/bridge.local.json').read_text(encoding='utf8'))
+    mcp=tomllib.loads(safe(root,'.codex/config.toml').read_text(encoding='utf8'))
+    if Path(cfg['root'])!=root or not mcp.get('mcp_servers'):
+        raise ValueError('Generated bridge root or MCP registration mismatch')
+    required=['AGENTS.md','.gitignore',*[f".agents/skills/{skill['id']}/SKILL.md" for skill in selected]]
+    missing=[item for item in required if not safe(root,item).is_file()]
+    if missing:
+        raise ValueError('Missing generated files: '+', '.join(missing))
+    return dict(schemaVersion=1,profile=profile,skills=len(selected),projectId=cfg['project_id'],
+                capabilities=cfg['capabilities'],structuralChecks='passed',liveIntegration='unverified')
+
 def initialize_core(args):
     if getattr(args,"repair",False):
         return repair(args)
     root,cfg,py,selected=build_plan(args);ident=cfg["project_id"]
     proposed={"repository":str(root),"profile":args.profile,"capabilities":cfg["capabilities"],"skills":len(selected),"bridge_python":str(py),"apply":args.apply,"git_init":args.init_git}
     if root.exists():
-        for name in [".codex/bridge.local.json",".codex/config.toml"]:
+        for name in [".codex/bridge.local.json",".codex/config.toml",".agent-runtime/provisioning.json"]:
             if (root/name).exists():raise ValueError(f"Existing {name}; review/merge manually. No files changed.")
     print(json.dumps(proposed,indent=2))
     if not args.apply:return proposed
@@ -238,6 +252,8 @@ def initialize_core(args):
     instructions=(PKG/"templates/AGENTS.md").read_text(encoding="utf-8").replace("__PROFILE__",args.profile)
     existing=safe(root,"AGENTS.md")
     put(root,"AGENTS.repo-agent-review.md" if existing.exists() else "AGENTS.md",instructions)
+    if not safe(root,"COMMANDS.md").exists():
+        put(root,"COMMANDS.md",(PKG/"templates/COMMANDS.md").read_text(encoding="utf-8"))
     for x in selected:
         d=safe(root,".agents/skills/"+x["id"])
         if d.exists():print("SKILL SKIPPED (exists):",x["id"]);continue
@@ -254,6 +270,8 @@ def initialize_core(args):
     if "# Repository Agent Workstation" not in old:
         with ignore.open("a",encoding="utf-8") as f:f.write(additions)
     if args.init_git and not (root/".git").exists():subprocess.run(["git","init",str(root)],check=True)
+    evidence=certify(root,args.profile,selected)
+    put(root,'.agent-runtime/provisioning.json',json.dumps(evidence,indent=2))
     print("Ready for operator review. Open exactly this repository in a separate VS Code window. Do not trust project/config until reviewed and isolation tests pass.")
     return proposed
 def initialize(args):
