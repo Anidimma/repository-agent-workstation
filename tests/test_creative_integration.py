@@ -1,3 +1,4 @@
+import subprocess
 import asyncio
 import contextlib
 import io
@@ -30,6 +31,8 @@ class Integration(unittest.TestCase):
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))
 
     def invoke(self, *flags):
+        if "--apply" in flags and "--apps" not in flags and not self.repo.exists():
+            subprocess.run(["git","init","-q",str(self.repo)],check=True)
         args = bootstrap.parser().parse_args([str(self.repo), "--bridge-python", sys.executable, *flags])
         return bootstrap.initialize(args)
 

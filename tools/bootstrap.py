@@ -80,8 +80,15 @@ def repository_root(repository):
     root=raw.resolve()
     if root==PKG or root.is_relative_to(PKG) or PKG.is_relative_to(root):raise ValueError("Repository and trusted package must be separate directories")
     if root.exists() and not root.is_dir():raise ValueError("Repository path is not a directory")
-    for p in root.parents:
-        if (p/".git").exists():raise ValueError("Choose the actual Git repository root, not a nested folder")
+    if (root/".git").is_dir():
+        sys.path.insert(0,str(PKG/"Creative-Bridge-Pack"))
+        try:
+            from creative_bridge.core import verify_repository_boundary
+            verify_repository_boundary(root)
+        finally:
+            sys.path.pop(0)
+    elif any((p/".git").exists() for p in root.parents):
+        raise ValueError("Choose the actual Git repository root, not a nested folder")
     return root
 
 def build_plan(args):

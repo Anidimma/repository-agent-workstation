@@ -1,6 +1,6 @@
 # Dot-source this file to set variables in the current terminal only.
 $workstation = $PSScriptRoot
-$repo = Join-Path $env:USERPROFILE 'Documents\Apps\CurseBreaker'
+$repo = [IO.Path]::GetFullPath((Join-Path $workstation '..\..\Built\Games\CurseBreaker'))
 $pack = Join-Path $workstation 'Creative-Bridge-Pack'
 $bridgePython = Join-Path $workstation '.venv\Scripts\python.exe'
 $blender = Join-Path $env:ProgramFiles 'Blender Foundation\Blender 5.3\blender.exe'

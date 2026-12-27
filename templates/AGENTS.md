@@ -20,3 +20,14 @@ Require user approval for edits outside scope, network requests, dependency inst
 
 ## Application orchestration
 Use $cross-application-pipeline for game asset handoffs. Verify asset manifest hashes, meter-scale, orientation and destination. Use Unity live menu or approved batch worker; use dedicated ComfyUI worker only. If capability unavailable, produce design/artifact source but label not executed.
+
+## Shared chat commands
+
+Use the supplied subject or the preceding issue. Stay within the authorized workspace and project scope. Protect secrets and identify inaccessible or skipped items. Keep diagnostic reports in chat and leave project state unchanged during inspection and tracing.
+
+- `/inspect [directory or question]` is read-only. No error is required. Default to the current project. Recursively inventory directories including hidden and ignored entries. For questions, follow relevant evidence. Explain components, dependencies, configuration and data flow with file references and diagrams. For failures include the full trace, actual and expected examples, contracts, and an ordered repair guide with side effects and regression checks. Distinguish captured results from illustrations.
+- `/trace <issue>` is read-only. Inventory the whole project including hidden and ignored files. Search relevant source, scripts, templates, configuration, tests, logs and installed dependencies. Reproduce safely. Diagram callers, branches, transformations, state changes, subscribers and other consumers. Identify the first divergence, cite files, symbols and lines, and separate evidence from hypotheses. Search primary web sources using only sanitized symptoms and versions when authorized. Cite sources and report gaps.
+- `/repair <issue>` and `/fix <issue>` are aliases. Verify the cause against current code, preserve unrelated work, implement the targeted fix and update affected documentation and regression tests. Repeat the reproduction, run relevant checks, review the diff and report before and after evidence and remaining risks. For workstation bridge relocation preview `Initialize-Repository.ps1 -Repository <path> -Repair` before `-Repair -Apply`, retain root validation and run the MCP probe.
+- `/configure [target]` checks the current task or project for missing, stale or inconsistent settings. Apply authorized corrections, preserve unrelated settings, verify the result and report changes and blockers. Ask about ambiguous targets or required approvals. Never guess credentials.
+
+Commit, push or publish only on explicit request.

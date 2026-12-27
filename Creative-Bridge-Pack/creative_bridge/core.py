@@ -94,11 +94,28 @@ def selected_tools(apps):
         tools.extend(TOOLS[-2:])
     return tools
 
+def verify_repository_boundary(root):
+    # A checked-out submodule can have a Git ancestor and its own repository.
+    marker=root/".git"
+    reject_alias(marker)
+    if marker.is_dir():
+        reject_alias(marker/"HEAD")
+        env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull,GIT_CONFIG_NOSYSTEM="1",GIT_OPTIONAL_LOCKS="0")
+        result=subprocess.run(["git","-C",str(root),"rev-parse","--show-toplevel","--absolute-git-dir"],
+            env=env,capture_output=True,text=True,timeout=10)
+        if result.returncode or [Path(x) for x in result.stdout.splitlines()]!=[root,marker]:
+            raise ValueError("Invalid project Git root")
+        return
+    if any((p/".git").exists() for p in root.parents):
+        raise ValueError("Choose actual Git root, not subdirectory")
+
+
 class Project:
     def __init__(self, root, *, require_companion=True):
         self.root=checked_abs(root,"dir")
         if self.root==PACK or self.root.is_relative_to(PACK) or PACK.is_relative_to(self.root):raise ValueError("Trusted installation and project must be separate")
-        if any((p/".git").exists() for p in self.root.parents):raise ValueError("Choose actual root, not subdirectory")
+        verify_repository_boundary(self.root)
         core=getjson(safe(self.root,".codex/bridge.local.json",True))
         if core.get("schema")!=1 or checked_abs(core["root"],"dir")!=self.root:raise ValueError("Original workstation root mismatch")
         self.id=check_id(core["project_id"])

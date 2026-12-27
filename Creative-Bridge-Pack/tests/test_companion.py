@@ -1,3 +1,4 @@
+import subprocess
 import asyncio,json,os,sys,tempfile,tomllib,unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -10,6 +11,7 @@ class Companion(unittest.TestCase):
  def setUp(self):
     self.tmp=tempfile.TemporaryDirectory();self.base=Path(self.tmp.name).resolve()
     self.root=self.base/"repo";self.root.mkdir();(self.root/".codex").mkdir()
+    subprocess.run(["git","init","-q",str(self.root)],check=True)
     self.marker={"schema":1,"root":str(self.root),"project_id":"123abc","capabilities":["project","blender","unity","comfy"]}
     putjson(self.root/".codex/bridge.local.json",self.marker)
     self.toml='approval_policy = "on-request"\n[mcp_servers.original]\ncommand = "original"\n'
@@ -18,7 +20,17 @@ class Companion(unittest.TestCase):
     self.apps=self.base/"apps.json"
     putjson(self.apps,{"apps":{"resolve":{"enabled":True},"houdini":{"enabled":False},"mujoco":{"enabled":False},"cascadeur":{"enabled":True},"endorphin":{"enabled":True,"licensed_export":False}}})
     self.python=Path(sys.executable).resolve()
- def tearDown(self):self.tmp.cleanup()
+ def tearDown(self):
+     import time
+     # Git and stdio children can briefly hold a Windows directory handle.
+     for attempt in range(40):
+         try:
+             self.tmp.cleanup()
+             return
+         except OSError as exc:
+             if getattr(exc,'winerror',None) not in (32,145) or attempt==39:
+                 raise
+             time.sleep(.1)
  def install(self):
     configure(str(self.root),str(self.python),str(self.apps),True)
     return Project(str(self.root))
@@ -68,10 +80,17 @@ class Companion(unittest.TestCase):
         with self.subTest(path=path), self.assertRaises((ValueError,FileNotFoundError)):p.queue("resolve","job","test",[path],[])
  def test_reparse_and_hardlink(self):
     p=self.install();outside=self.base/"other.mov";outside.write_bytes(b"test")
-    (self.root/"link.mov").symlink_to(outside)
     os.link(outside,self.root/"hard.mov")
-    for path in ["link.mov","hard.mov"]:
-        with self.assertRaises(ValueError):p.queue("resolve","a","test",[path],[])
+    with self.assertRaises(ValueError):p.queue("resolve","a","test",["hard.mov"],[])
+ def test_symlink_rejected(self):
+    p=self.install();outside=self.base/"other.mov";outside.write_bytes(b"test")
+    try:
+        (self.root/"link.mov").symlink_to(outside)
+    except OSError as exc:
+        if getattr(exc,"winerror",0)==1314:
+            self.skipTest("Windows symlink privilege unavailable")
+        raise
+    with self.assertRaises(ValueError):p.queue("resolve","a","test",["link.mov"],[])
  def test_job_id_no_overwrite(self):
     p=self.install();p.queue("blender","x","review",[],[])
     with self.assertRaises(FileExistsError):p.queue("blender","x","another",[],[])

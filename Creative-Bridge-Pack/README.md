@@ -18,8 +18,8 @@ Companion to Repository Agent Workstation v0.1 (not a replacement). Keep the two
 ## 1. Choose directories (examples; use your actual paths)
 The applications may be on completely different drives. No need to move them to the repository.
 ```text
-%USERPROFILE%\Downloads\Ai-Tools\Repository-Agent-Workstation\   # existing pack + .venv
-%USERPROFILE%\Downloads\Ai-Tools\Repository-Agent-Workstation\Creative-Bridge-Pack\  # this pack
+%USERPROFILE%\Downloads\Studio-Workstation\Ai-Tools\Repository-Agent-Workstation\   # existing pack + .venv
+%USERPROFILE%\Downloads\Studio-Workstation\Ai-Tools\Repository-Agent-Workstation\Creative-Bridge-Pack\  # this pack
 D:\Games\MyGame\                                                 # one repository
 C:\Program Files\Blender Foundation\...                          # arbitrary installed app
 D:\Tools\ComfyUI\                                                # existing app
@@ -31,7 +31,7 @@ Before use, review source and unblock only your trusted PowerShell scripts if Wi
 
 ## 2. Ensure the existing workstation is installed
 ```powershell
-$workstation=Join-Path $env:USERPROFILE "Downloads\Ai-Tools\Repository-Agent-Workstation"
+$workstation=Join-Path $env:USERPROFILE "Downloads\Studio-Workstation\Ai-Tools\Repository-Agent-Workstation"
 $repo="D:\Games\MyGame"
 $pack=Join-Path $workstation "Creative-Bridge-Pack"
 $py=Join-Path $workstation ".venv\Scripts\python.exe"

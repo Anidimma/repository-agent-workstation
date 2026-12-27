@@ -14,3 +14,4 @@ __pycache__/
 *.pem
 *.key
 /Resolve-Test/
+/.studio-ai/

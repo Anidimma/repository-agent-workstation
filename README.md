@@ -26,7 +26,7 @@ From the workstation folder, preview all installed bridge roots, apply the
 repair, then verify that the probe reports the intended root.
 
 ```powershell
-$repo = Join-Path $env:USERPROFILE 'Documents\Apps\CurseBreaker'
+$repo = [IO.Path]::GetFullPath((Join-Path (Get-Location).Path '..\..\Built\Games\CurseBreaker'))
 .\Initialize-Repository.ps1 -Repository $repo -Repair
 .\Initialize-Repository.ps1 -Repository $repo -Repair -Apply
 .\.venv\Scripts\python.exe tools\mcp_probe.py $repo
@@ -50,7 +50,7 @@ of the workspace, `/inspect bridge` to explore a directory in depth, or
 question. No error is required. External files require explicit permission.
 
 Send `/repair <issue>`
-for a fix, or `/trace <issue>` for a repository and web investigation.
+or its alias `/fix <issue>` for a fix, `/configure` to check and correct authorized settings, or `/trace <issue>` for a repository and web investigation.
 These are AGENTS.md instructions. If the UI intercepts slash commands,
 send them as ordinary text prefixed with “Please run”.
 
@@ -70,3 +70,9 @@ See [setup and recovery](Creative-Bridge-Pack-Setup.md) for unified installation
 application checks and safe updates. Use `-Creative` for setup, `-UpdateCreative`
 with an explicit apps file for changes, and `-Repair` for relocation.
 
+
+### Studio AI subprocess compatibility
+
+Application workers receive closed standard input so a Blender subprocess cannot block on the MCP transport. The export worker explicitly saves uncompressed .blend assets to preserve the BLENDER file signature expected by the verifier. This can increase file size. Run the repository tests with Blender on the test process PATH to exercise real export, inspection and the mock Unity handoff.
+
+Blender MCP returns an absolutePath for each saved file under Assets/Generated/<asset_id>/. The on-disk manifest keeps portable relative paths.

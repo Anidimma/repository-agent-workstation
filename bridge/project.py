@@ -73,7 +73,7 @@ class Project:
         # No shell, no model-controlled executable/flags. Timeouts kill the direct child;
         # may leave application child processes, see threat model.
         with tempfile.TemporaryFile() as log:
-            proc=subprocess.Popen(args,cwd=cwd,stdout=log,stderr=subprocess.STDOUT,shell=False)
+            proc=subprocess.Popen(args,cwd=cwd,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,shell=False)
             try:proc.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 proc.kill();proc.wait();raise RuntimeError("Process timed out. Inspect partial effects; do not automatically retry.")
@@ -109,7 +109,7 @@ class Project:
                     # Leave partial directory as evidence, never delete arbitrary user data.
                     raise RuntimeError("Publishing interrupted; inspect partial asset directory")
             self.audit("blender_complete",{"asset_id":name,"manifest":self.relative(dest/"manifest.json")})
-            return manifest
+            return dict(manifest,files={ext:dict(info,absolutePath=str((self.root/info["path"]).resolve())) for ext,info in files.items()})
         except Exception as e:
             self.audit("blender_error",{"asset_id":name,"error":type(e).__name__});raise
     def inspect_asset(self,asset_id):

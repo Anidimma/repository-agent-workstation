@@ -9,36 +9,25 @@ inside the workspace. If outside access is needed, identify the path, action
 and reason and wait for explicit permission. Prior access and tool approval
 alone do not grant permission for future tasks.
 
-# Workstation chat shortcuts
+## Shared chat commands
 
-For important changes in this workstation, verify the changes, commit the
-relevant files and push them to the configured GitHub remote. Keep local
-settings, generated media, secrets and unrelated work out of the commit.
-Confirm the remote commit and report any failure.
+Use the supplied subject or the preceding issue. Stay within the authorized workspace and project scope. Protect secrets and identify inaccessible or skipped items. Keep diagnostic reports in chat and leave project state unchanged during inspection and tracing.
 
-When the user sends these prefixes as chat text, follow these instructions.
-Use the issue supplied after the prefix or the immediately preceding issue.
+- `/inspect [directory or question]` is read-only. No error is required. Default to the current project. Recursively inventory directories including hidden and ignored entries. For questions, follow relevant evidence. Explain components, dependencies, configuration and data flow with file references and diagrams. For failures include the full trace, actual and expected examples, contracts, and an ordered repair guide with side effects and regression checks. Distinguish captured results from illustrations.
+- `/trace <issue>` is read-only. Inventory the whole project including hidden and ignored files. Search relevant source, scripts, templates, configuration, tests, logs and installed dependencies. Reproduce safely. Diagram callers, branches, transformations, state changes, subscribers and other consumers. Identify the first divergence, cite files, symbols and lines, and separate evidence from hypotheses. Search primary web sources using only sanitized symptoms and versions when authorized. Cite sources and report gaps.
+- `/repair <issue>` and `/fix <issue>` are aliases. Verify the cause against current code, preserve unrelated work, implement the targeted fix and update affected documentation and regression tests. Repeat the reproduction, run relevant checks, review the diff and report before and after evidence and remaining risks. For workstation bridge relocation preview `Initialize-Repository.ps1 -Repository <path> -Repair` before `-Repair -Apply`, retain root validation and run the MCP probe.
+- `/configure [target]` checks the current task or project for missing, stale or inconsistent settings. Apply authorized corrections, preserve unrelated settings, verify the result and report changes and blockers. Ask about ambiguous targets or required approvals. Never guess credentials.
 
-- `/inspect [directory or question]` means conduct a thorough, read-only
-  investigation. No problem or error is required. For a directory, inventory
-  its contents recursively, including hidden and ignored entries. Explain
-  what is there, how the parts interact, dependencies, configuration, data
-  flows and significant findings. For a question, follow relevant evidence
-  across the workspace and answer directly. With no argument, use the
-  current workspace unless the conversation identifies a specific subject.
-  Cite file locations, protect secrets, and identify uncertainties and
-  anything skipped or inaccessible. Respect the workspace boundary above.
-- `/repair` means perform the specific repair requested. Diagnose
-  the cause, preserve unrelated changes, apply the targeted fix, test it and
-  report the edits and verification. For repository relocation preview
-  `Initialize-Repository.ps1 -Repository <path> -Repair` before using
-  `-Repair -Apply`, then run the MCP probe. Keep root validation intact.
-- `/trace` means investigate thoroughly. Inventory the whole repository,
-  including hidden and ignored paths. Search across all relevant readable
-  files, including scripts, templates, configuration, tests, logs and installed
-  dependency sources. Protect secrets. Follow the failing call chain and
-  reproduce safely. Search the internet using sanitized symptoms and version
-  information, prioritizing primary sources. Never send private code, paths,
-  identifiers or credentials to search engines. Cite sources and local file
-  locations, distinguish evidence from hypotheses, and report any gaps.
-  Diagnose without editing unless the user also requests a fix.
+Commit, push or publish only on explicit request.
+
+<!-- studio-ai:begin v2 -->
+## Studio AI shared workflow
+
+Use Studio AI for compatible clients and agent delegation. Submit ordinary prompts to the local router first. If unavailable, recover the service or report a blocker. Do not silently use cloud inference. Independent proprietary clients cannot be redirected by this file. Connect only to this project's registered endpoint through its local .studio-ai/Chat.ps1 or the Studio AI sidebar. Never expose connection tokens or read other projects.
+
+Keep /inspect and /trace read-only. Use /repair, /fix or /configure for approved changes. For routing use /auto /local /hybrid /codex /model /models. Use /status /resources /usage /history /benchmark /unload /stop /new /context /verify /help for sessions and monitoring. Use /projects /agents /bridges /health for registration and diagnostics.
+
+Run /test after edits. Use /regression /validate /build for verification, /changes and /review for Git inspection. Add a failing regression case for reproducible defects. Required failures, missing checks, skipped checks or unverified builds block completion. Use /checkpoint to review a candidate and /sync for a dry run. No chat prompt can directly publish.
+
+The operator's standing exception for Git writes applies only to explicitly enrolled major changes through the validated workstation synchroniser. Require exact snapshots, verified upstream, clean unrelated state, full passing validation and child-first verification. All other commit, push, release and deployment restrictions remain in force.
+<!-- studio-ai:end -->

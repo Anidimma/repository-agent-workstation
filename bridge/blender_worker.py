@@ -17,7 +17,7 @@ if mode=="create":
     bpy.context.view_layer.objects.active=objects[0]
     # Apply transform for game export. Export only generated meshes, not camera/light.
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/"asset.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/"asset.blend"),compress=False)
     bpy.ops.export_scene.fbx(filepath=str(out/"asset.fbx"),use_selection=True,object_types={"MESH"},axis_forward="-Z",axis_up="Y",add_leaf_bones=False,bake_anim=False)
     bpy.ops.export_scene.gltf(filepath=str(out/"asset.glb"),export_format="GLB",use_selection=True)
     (out/"result.json").write_text(json.dumps({"objects":describe(objects),"units":"meters","exports":["asset.blend","asset.fbx","asset.glb"]},indent=2))

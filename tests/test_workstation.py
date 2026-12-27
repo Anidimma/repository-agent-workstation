@@ -1,3 +1,4 @@
+import subprocess
 import struct,zlib,asyncio,datetime,hashlib,json,os,re,shutil,sys,tempfile,threading,time,tomllib,unittest,zipfile
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -15,6 +16,7 @@ class RepairTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             old=Path(folder)/"original"
             root=Path(folder)/"moved project"
+            subprocess.run(["git","init","-q",str(old)],check=True)
             initialize(parser().parse_args([str(old),"--bridge-python",sys.executable,"--apply"]))
             old.rename(root)
             marker=root/".codex/bridge.local.json"
@@ -57,6 +59,7 @@ class Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp=tempfile.TemporaryDirectory();cls.base=Path(cls.temp.name)
         cls.a=cls.base/"project-a";cls.b=cls.base/"project-b"
+        for target in [cls.a,cls.b]:subprocess.run(["git","init","-q",str(target)],check=True)
         opts=["--bridge-python",sys.executable,"--apply"]
         bpath=shutil.which("blender")
         aargs=[str(cls.a),"--profile","game",*opts]
@@ -93,8 +96,13 @@ class Tests(unittest.TestCase):
             self.assertEqual(set(server["enabled_tools"]),set(allowed(r.capabilities)))
             self.assertEqual(server["args"][-1],str(r.root))
     def test_initialize_plan_is_non_mutating(self):
-        root=self.base/"dry";initialize(parser().parse_args([str(root),"--bridge-python",sys.executable]))
-        self.assertFalse(root.exists())
+        root=self.base/"dry"
+        subprocess.run(["git","init","-q",str(root)],check=True)
+        initial=set(root.iterdir())
+        initialize(parser().parse_args([str(root),"--bridge-python",sys.executable]))
+        self.assertEqual(initial,set(root.iterdir()))
+        from tools.bootstrap import repository_root
+        with self.assertRaises(ValueError):repository_root(root/"ordinary-folder")
         before=(self.a/".codex/config.toml").read_bytes()
         with self.assertRaises(ValueError): initialize(parser().parse_args([str(self.a),"--apply","--bridge-python",sys.executable]))
         self.assertEqual((self.a/".codex/config.toml").read_bytes(),before)
@@ -166,7 +174,7 @@ class Tests(unittest.TestCase):
                 if tool_call:
                     before=time.perf_counter()
                     r=await s.call_tool("blender_create_asset",{"asset_id":"mcp-cube","objects":[{"name":"Cube","kind":"cube"}]})
-                    self.assertFalse(r.isError,str(r)); print("REAL MCP Blender export seconds:",round(time.perf_counter()-before,2))
+                    self.assertFalse(r.isError,str(r)); self.assertIn("absolutePath",str(r)); print("REAL MCP Blender export seconds:",round(time.perf_counter()-before,2))
                     r=await s.call_tool("blender_inspect_asset",{"asset_id":"mcp-cube"});self.assertFalse(r.isError,str(r))
     def test_real_mcp_discovery_and_denial(self):
         asyncio.run(self.mcp_check(self.b))
