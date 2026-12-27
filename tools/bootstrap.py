@@ -227,7 +227,7 @@ def certify(root,profile,selected):
     mcp=tomllib.loads(safe(root,'.codex/config.toml').read_text(encoding='utf8'))
     if Path(cfg['root'])!=root or not mcp.get('mcp_servers'):
         raise ValueError('Generated bridge root or MCP registration mismatch')
-    required=['AGENTS.md','.gitignore',*[f".agents/skills/{skill['id']}/SKILL.md" for skill in selected]]
+    required=['AGENTS.md','COMMANDS.md','repository.lifecycle.json','.gitignore',*[f".agents/skills/{skill['id']}/SKILL.md" for skill in selected]]
     missing=[item for item in required if not safe(root,item).is_file()]
     if missing:
         raise ValueError('Missing generated files: '+', '.join(missing))
@@ -254,6 +254,8 @@ def initialize_core(args):
     put(root,"AGENTS.repo-agent-review.md" if existing.exists() else "AGENTS.md",instructions)
     if not safe(root,"COMMANDS.md").exists():
         put(root,"COMMANDS.md",(PKG/"templates/COMMANDS.md").read_text(encoding="utf-8"))
+    if not safe(root,'repository.lifecycle.json').exists():
+        put(root,'repository.lifecycle.json',json.dumps(dict(schemaVersion=1,profile=args.profile,policy={}),indent=2))
     for x in selected:
         d=safe(root,".agents/skills/"+x["id"])
         if d.exists():print("SKILL SKIPPED (exists):",x["id"]);continue

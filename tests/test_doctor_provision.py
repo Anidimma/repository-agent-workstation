@@ -15,6 +15,7 @@ class Provisioning(unittest.TestCase):
                 bootstrap.initialize(args)
                 cert=json.loads((root/'.agent-runtime/provisioning.json').read_text())
                 self.assertEqual(cert['profile'],profile)
+                self.assertEqual(json.loads((root/'repository.lifecycle.json').read_text())['profile'],profile)
                 self.assertEqual(cert['skills'],len(list((root/'.agents/skills').glob('*/SKILL.md'))))
                 self.assertIn('/docupdate',(root/'COMMANDS.md').read_text())
                 with self.assertRaises(ValueError):

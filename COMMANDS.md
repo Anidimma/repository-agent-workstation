@@ -228,3 +228,9 @@ Use `/models scan` to record a local inventory and `/models reload` to unload an
 ## Workstation diagnostics and documentation
 
 Use `/doctor` for project registration, model inventory and integration evidence in Studio AI. An unverified entry has no current live result. Run `/docupdate` to inspect document counts and unresolved relative links in the active project. Run `/docupdate <subject>` to prepare Markdown updates for approval. Follow up on other affected projects separately. Only reviewed guides are edited. External links, generated output, dependencies, linked paths and documents over 2 MB require separate review.
+
+## Repository session checks
+
+At the beginning of a session in an enrolled workspace, use the registered Studio AI client to run /startup before executing project tools. Review blockers with /security full. Use /requirements for environment and profile details, /services for resource information and /shutdown-session to release the chat session. An unenrolled nested repository needs its own registration for direct chat. Never borrow another project's connection.
+
+From the workstation root, preview with .\Repository-Session.ps1 -Action Status. Select an enrolled folder with -Project and use -Action Start and -Action Stop in the same terminal for reversible activation. Respect workspace boundaries. A successful scan does not grant permission to execute code or install software.

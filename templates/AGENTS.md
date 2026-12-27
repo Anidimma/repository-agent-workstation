@@ -37,3 +37,9 @@ Use /promptunderstand with an attached prompt, selected text or a project file t
 Use /promptimplement to implement every understood requirement from the supplied prompt or the last review in this chat. Respect project boundaries and approvals. Check each requirement against the result, run tests and identify any unfinished work. Use /investigate for read-only inspection.
 
 Use /docupdate to trace the full documentation set and local references for every affected repository and directory. Verify behaviour against source and tests. Correct obsolete statements, append missing changes, examples and links, preserve unrelated content, then recheck links. Report documents changed, excluded material and unresolved gaps.
+
+## Repository session checks
+
+At the beginning of a session in an enrolled workspace, use the registered Studio AI client to run /startup before executing project tools. Review blockers with /security full. Use /requirements for environment and profile details, /services for resource information and /shutdown-session to release the chat session. An unenrolled nested repository needs its own registration for direct chat. Never borrow another project's connection.
+
+From the workstation root, preview with .\Repository-Session.ps1 -Action Status. Select an enrolled folder with -Project and use -Action Start and -Action Stop in the same terminal for reversible activation. Respect workspace boundaries. A successful scan does not grant permission to execute code or install software.
