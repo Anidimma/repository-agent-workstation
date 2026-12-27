@@ -1,5 +1,7 @@
 # Resolve status for CurseBreaker
 
+The local Lua MCP copy is maintained by Divinity ([@Anidimma](https://github.com/Anidimma)). The submodule tracks the [workstation fork](https://github.com/Anidimma/davinci-resolve-lua-mcp). The original upstream revision is recorded below.
+
 Inspected [saadk408/davinci-resolve-lua-mcp at a10acbc](https://github.com/saadk408/davinci-resolve-lua-mcp/tree/a10acbc33b5fc3976832d575425c7b35ae1432af), version 0.2.0 (MIT). The Windows port is experimental. The installed version of Resolve is 21.2.2.9. Upstream documents 21.1.
 
 ## How a status call works

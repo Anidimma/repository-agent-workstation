@@ -82,15 +82,41 @@ class Companion(unittest.TestCase):
     p=self.install();outside=self.base/"other.mov";outside.write_bytes(b"test")
     os.link(outside,self.root/"hard.mov")
     with self.assertRaises(ValueError):p.queue("resolve","a","test",["hard.mov"],[])
- def test_symlink_rejected(self):
-    p=self.install();outside=self.base/"other.mov";outside.write_bytes(b"test")
+ def test_link_escape_rejected(self):
+    p=self.install()
+    target=self.base/"sibling"
+    target.mkdir()
+    outside=target/"other.mov"
+    outside.write_bytes(b"test")
+    rel="link.mov"
+    junction=None
     try:
-        (self.root/"link.mov").symlink_to(outside)
+        (self.root/rel).symlink_to(outside)
     except OSError as exc:
-        if getattr(exc,"winerror",0)==1314:
-            self.skipTest("Windows symlink privilege unavailable")
-        raise
-    with self.assertRaises(ValueError):p.queue("resolve","a","test",["link.mov"],[])
+        if getattr(exc,"winerror",0)!=1314:
+            raise
+        # An unprivileged NTFS junction exercises the real reparse-point guard.
+        import _winapi
+        junction=self.root/"redirect"
+        _winapi.CreateJunction(str(target),str(junction))
+        rel="redirect/other.mov"
+        print("Link escape tested with an NTFS junction (file symlink privilege unavailable)")
+    try:
+        if junction is not None:
+            self.assertTrue(junction.is_junction())
+        with self.assertRaisesRegex(ValueError,"Symlink or reparse point rejected"):
+            p.queue("resolve","a","test",[rel],[])
+    finally:
+        if junction is not None:
+            junction.rmdir()
+    self.assertEqual(outside.read_bytes(),b"test")
+ def test_file_symlink_mode_rejected_before_resolution(self):
+    import stat
+    from creative_bridge.core import reject_alias
+    from types import SimpleNamespace
+    with patch.object(Path,"lstat",return_value=SimpleNamespace(st_mode=stat.S_IFLNK)):
+        with self.assertRaisesRegex(ValueError,"Symlink or reparse point rejected"):
+            reject_alias(self.root/"link.mov")
  def test_job_id_no_overwrite(self):
     p=self.install();p.queue("blender","x","review",[],[])
     with self.assertRaises(FileExistsError):p.queue("blender","x","another",[],[])

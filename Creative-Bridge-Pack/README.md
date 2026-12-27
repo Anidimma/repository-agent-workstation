@@ -9,7 +9,7 @@ Companion to Repository Agent Workstation v0.1 (not a replacement). Keep the two
 | ComfyUI | v0.1 MCP and dedicated loopback instance | Approved stock image checkpoint, texture generation/status/collection | Previously mock GPU worker only |
 | DaVinci Resolve Studio | New fixed Python worker using locally installed Resolve API (local external scripting) | Bound project status, optional media-pool import, manual editing/render handoff | Mock API only; verify installed version, edition and permissions |
 | Houdini | Configured hython / HOM | Version probe and bounded box/sphere geometry export .bgeo.sc; advanced simulation handoff | Implemented; no actual Houdini license/runtime tested |
-| MuJoCo | Dedicated Python with mujoco installed | Version, fixed bounded pendulum CSV; advanced simulation handoff | Implemented; no real runtime installed in validation |
+| MuJoCo | Bridge virtual environment with [pinned dependency](requirements-mujoco.txt) | Version, fixed bounded pendulum CSV and advanced simulation handoff | Real 100-step pendulum test passed with MuJoCo 4.2.0 |
 | Cascadeur | Manual job handoff, documented in-app Python API for future review | Animation brief, approved file inputs, operator-produced outputs | No remote scripting adapter |
 | Endorphin | Manual research handoff | Study, screenshot/notes by default; licensed exports only with operator confirmation | No code automation; learning edition motion export disabled |
 | Isaac Lab / DeepMimic | Optional manual research handoff | Structured research requests; operator-run scripts/workflows | No training server |
