@@ -19,3 +19,7 @@ Discover exact current schemas through MCP list_tools. Availability depends on t
 | comfy_cancel_queued | comfy | owned job_id → queue deletion request | prompt; running jobs not globally interrupted |
 
 No generic shell/eval, arbitrary filesystem writes, script execution tools, global queue access, Git push, delete or external network destinations are exposed by this bridge. Use approved Codex project-local commands separately. See docs/SECURITY.md for residual risks.
+
+## Blender asset locations
+
+A successful blender_create_asset call returns files.blend.absolutePath, files.glb.absolutePath and files.fbx.absolutePath. For asset ID mcp-cube, open Assets/Generated/mcp-cube/mcp-cube.blend in the target project. The adjacent manifest.json stores relative paths so it remains portable. After moving a project, resolve the relative paths from its new root. Existing asset directories are protected against overwrite. Choose a fresh ID for another export.

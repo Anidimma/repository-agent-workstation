@@ -76,3 +76,7 @@ Repo/
   PROMPTS.md TOOL-REGISTRY.md README.agent.md .gitignore
 ```
 Shared workstation files, Python env and trusted code live outside project roots. Reuse model weights with operator-approved read-only access; never share project queues/output directories. Context updates in Markdown are reviewed in Git. Use small summaries/ADRs, read relevant source on demand, and archive old decisions. For larger repos add a project-local SQLite FTS5 index (exclude secrets, ignore generated/cache, key by content hash); optional embeddings only if measured need, not implemented. Codex chat history is not the durable cross-session authority. Use context docs and Git; no cross-repo retrieval.
+
+## Blender asset locations
+
+A successful blender_create_asset call returns files.blend.absolutePath, files.glb.absolutePath and files.fbx.absolutePath. For asset ID mcp-cube, open Assets/Generated/mcp-cube/mcp-cube.blend in the target project. The adjacent manifest.json stores relative paths so it remains portable. After moving a project, resolve the relative paths from its new root. Existing asset directories are protected against overwrite. Choose a fresh ID for another export.

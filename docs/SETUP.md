@@ -71,3 +71,7 @@ Run .\Monitor-Resources.ps1 in package PowerShell for process RAM/CPU and NVIDIA
 Open one folder, chat naturally, let Codex plan, invoke skills/tools, review action approvals, inspect result and diff, request tests, explicitly approve commit/push externally if needed. No terminal typing needed for routine prompts. Terminal useful for diagnostic command output, setup, and manual operator steps. Do not accept global approval when project scope matters. To disable a repo: stop Codex, workers and app sessions; review/remove local .codex MCP entry or mark disabled, keep context files/data, disable app addon/editor script as needed. Keep initialization/config backups. Remove shared environment only once no repos rely on it.
 
 A nested checkout using an embedded .git directory is supported when Git confirms the exact working tree and metadata directories. Ordinary nested folders remain invalid. Project marker identity and registered root checks still apply.
+
+## Blender asset locations
+
+A successful blender_create_asset call returns files.blend.absolutePath, files.glb.absolutePath and files.fbx.absolutePath. For asset ID mcp-cube, open Assets/Generated/mcp-cube/mcp-cube.blend in the target project. The adjacent manifest.json stores relative paths so it remains portable. After moving a project, resolve the relative paths from its new root. Existing asset directories are protected against overwrite. Choose a fresh ID for another export.
