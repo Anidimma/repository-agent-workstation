@@ -1,6 +1,6 @@
 # Skills catalogue
 
-100 individual skills. The initializer copies the profile-specific subset to .agents/skills. Codex may activate relevant skills automatically or by explicit dollar-name invocation; actual discovery must be verified in the IDE. Skills are workflows, not new permissions. Each describes inputs, execution, output, error handling, validation and example. Advanced tasks may require reviewed application-specific code, not a ready MCP endpoint.
+101 individual skills. The initializer copies the profile-specific subset to .agents/skills. Codex may activate relevant skills automatically or by explicit dollar-name invocation; actual discovery must be verified in the IDE. Skills are workflows, not new permissions. Each describes inputs, execution, output, error handling, validation and example. Advanced tasks may require reviewed application-specific code, not a ready MCP endpoint.
 
 ## Architecture
 
@@ -80,6 +80,7 @@
 - `$security-reviews`
 - `$technical-auditing`
 - `$quality-assurance`
+- `$workstation-knowledge`
 - `$cross-application-pipeline`
 
 ## Software

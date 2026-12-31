@@ -1,5 +1,15 @@
 # Repository Agent Workstation command guide
 
+Every profile receives [workstation-knowledge](skills/workstation-knowledge/INDEX.md). Use the reviewed local copy when isolated. The authorised workstation supervisor can search with `python -I -B Engineering/knowledge_check.py --find Chrome` from the workstation root. Follow [maintenance](skills/workstation-knowledge/maintenance.md) for updates.
+
+## New workstation projects
+
+All seven core profiles seed Documentation/ProjectContext.md and defer other context templates and optional output directories until needed. Existing context is preserved. Record purpose, owner, release retention, validation and rollback in existing guides. From the repository agent root run the CreationTests class in tests/test_workstation.py with the bridge Python and a workspace-local temporary directory outside the package. Verify preview leaves Git roots untouched and apply creates no speculative folders.
+
+From Studio-Workstation run `./Ai-Tools/Repository-Agent-Workstation/New-WorkspaceRepository.ps1 -Name ExampleApp -Profile software` to preview. When authorised, repeat with `-Apply`. This creates an independent Git root before profile validation. The parent Git root would otherwise be discovered for an empty directory. Existing paths are refused. Inspect partial output on failure and retain root checks. Never auto-publish.
+
+Use software for browser, desktop, mobile, library, service and CLI projects. Other profiles include game, film, animation, architecture, research and devops. Document runtime and supported platforms, dependency locks, source, build output, launch and exit, private state, tests, accessibility, licensing, packaging and rollback in project documentation. For offline HTML test direct file launch, offline requests, pointer and touch, persistence, frame timing and a clean rebuild. For services check startup, health, graceful shutdown and secret isolation. For libraries check public API and consumer installation. For native clients verify platform packaging and uninstall in an authorised environment. Record missing checks and extend reusable procedures with a regression case when gaps are verified.
+
 Use the Studio AI sidebar or run `.\.studio-ai\Chat.ps1` in this registered folder. Type commands in chat. Sample outputs below illustrate a completed request. Actual results vary with installed tools, project state and permissions. Paths such as demo.py are examples. Never approve an action until you have reviewed its scope.
 
 ## Find files and Blender saves
@@ -234,3 +244,11 @@ Use `/doctor` for project registration, model inventory and integration evidence
 At the beginning of a session in an enrolled workspace, use the registered Studio AI client to run /startup before executing project tools. Review blockers with /security full. Use /requirements for environment and profile details, /services for resource information and /shutdown-session to release the chat session. An unenrolled nested repository needs its own registration for direct chat. Never borrow another project's connection.
 
 From the workstation root, preview with .\Repository-Session.ps1 -Action Status. Select an enrolled folder with -Project and use -Action Start and -Action Stop in the same terminal for reversible activation. Respect workspace boundaries. A successful scan does not grant permission to execute code or install software.
+
+## /appendtostudio
+
+Follow the authorized Studio root command/appendtostudio.md and [knowledge maintenance guide](skills/workstation-knowledge/maintenance.md). For 2D character reference, animated GLB and viewer checks see [Blender character replay](skills/workstation-knowledge/blender-character.md).
+
+### Knowledge discovery | 31 December 2026
+
+Find video tracking and paired depth in the [knowledge index](skills/workstation-knowledge/INDEX.md). The [skill list](docs/SKILLS.md) includes workstation-knowledge in Quality. The stock profiles select subsets from the catalogue. Verify deployment on the target machine separately.

@@ -1968,5 +1968,25 @@
     ],
     "output": "handoff manifest, execution evidence, updates",
     "example": "Create an original tower, export to Unity, collect approved texture and document results."
+  },
+  {
+    "id": "workstation-knowledge",
+    "group": "quality",
+    "title": "Workstation knowledge handoff",
+    "trigger": "retrieve and preserve verified tools, repositories and implementation workflows for each task",
+    "tools": "INDEX.md and the relevant local records beside this skill",
+    "inputs": "authorised task, constraints, versions and acceptance criteria",
+    "steps": [
+      "Read INDEX.md and relevant records before choosing tools, including cursor.md for Chrome CDP or offline browser work",
+      "Supply each worker with scoped evidence and verify access",
+      "Record first uses, changes and failures using the index template when writes are authorised",
+      "Have the supervisor promote reusable findings into the shared skill and verify retrieval"
+    ],
+    "validation": [
+      "Check commands, sources, tests, permissions and recovery",
+      "Verify a fresh worker can retrieve the guidance without private data"
+    ],
+    "output": "reviewed knowledge entry, reproduction steps and validation evidence",
+    "example": "Find the offline Chrome workflow and document a verified improvement."
   }
 ]

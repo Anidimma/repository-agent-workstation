@@ -1,9 +1,5 @@
 # Project context
 Profile: __PROFILE__
-Project name: [fill in]
-Purpose and intended audience: [fill in]
-Current milestone: [fill in]
-Technology versions and authorized applications: [fill in]
+Project name: __PROJECT__
 Repository scope: this Git root only.
-Read Requirements, Architecture, Roadmap, Decisions, KnownIssues and creative documents as relevant.
-Update this file when requirements or milestones change. Do not store tokens or personal secrets.
+Record confirmed purpose, audience, milestones, runtime versions and decisions here as they become known. Link primary launch instructions and tests. Split a topic only when it needs independent maintenance. Keep secrets and local state out.

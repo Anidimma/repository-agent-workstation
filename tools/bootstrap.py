@@ -245,7 +245,7 @@ def initialize_core(args):
     print(json.dumps(proposed,indent=2))
     if not args.apply:return proposed
     root.mkdir(parents=True,exist_ok=True)
-    for rel in [".codex",".agents/skills","Documentation","Assets/Generated","Assets/GeneratedTextures","ComfyUIWorkflows","Scripts","Tests","Builds",".agent-runtime"]:
+    for rel in [".codex",".agents/skills",".agent-runtime"]:
         safe(root,rel).mkdir(parents=True,exist_ok=True)
     put(root,".codex/bridge.local.json",json.dumps(cfg,indent=2))
     put(root,".codex/config.toml",config(root,ident,cfg["capabilities"],py))
@@ -260,9 +260,10 @@ def initialize_core(args):
         d=safe(root,".agents/skills/"+x["id"])
         if d.exists():print("SKILL SKIPPED (exists):",x["id"]);continue
         shutil.copytree(PKG/"skills"/x["id"],d)
-    for f in sorted((PKG/"templates/context").glob("*.md")):
-        dest=safe(root,"Documentation/"+f.name)
-        if not dest.exists():put(root,"Documentation/"+f.name,f.read_text(encoding="utf-8").replace("__PROFILE__",args.profile))
+    context = "Documentation/ProjectContext.md"
+    if not safe(root,context).exists():
+        template = (PKG/"templates/context/ProjectContext.md").read_text(encoding="utf-8")
+        put(root,context,template.replace("__PROFILE__",args.profile).replace("__PROJECT__",root.name))
     for rel in ["README.agent.md","PROMPTS.md","TOOL-REGISTRY.md"]:
         if not safe(root,rel).exists():
             put(root,rel,(PKG/"templates"/rel).read_text(encoding="utf-8"))

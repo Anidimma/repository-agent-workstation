@@ -10,7 +10,7 @@
 6. Chat in the Codex panel of the one authorized VS Code folder. The terminal is for setup, review and troubleshooting—not everyday prompting.
 
 ## Included
-- Seven profiles; 100 individual skills; Markdown context templates; project-scoped generated TOML and tool allowlists.
+- Seven profiles include 101 individual skills, Markdown context templates, project-scoped generated TOML and tool allowlists. All profiles receive [workstation knowledge](skills/workstation-knowledge/INDEX.md).
 - Working MCP stdio protocol, bounded Blender creation/export/inspection, manual live preview queue (headless operator tested), verified FBX handoff, Unity Editor extension, dedicated ComfyUI stock-node broker.
 - An original watchtower example, architecture diagrams, source, scripts, tests, and recorded validation.
 - No auto-install of system apps, no global Codex changes, no cloud API keys or local LLM.

@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://github.com/stevinz/awesome-game-engine-dev",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/liabru/matter-js",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/piqnt/planck.js",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/pmndrs/cannon-es",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/pixijs/pixijs",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/phaserjs/phaser",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/mrdoob/three.js",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/greensock/GSAP",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/goldfire/howler.js",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/Tonejs/Tone.js",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/jakesgordon/javascript-state-machine",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/yuka-js/yuka",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/processing/p5.js",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/aseprite/aseprite",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://natureofcode.com/",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://www.red3d.com/cwr/steer/",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://www.spriters-resource.com/",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://opengameart.org/",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  },
+  {
+    "url": "https://kenney.nl/assets",
+    "use": "reference only",
+    "bundled": false,
+    "license": "not cleared for redistribution"
+  }
+]

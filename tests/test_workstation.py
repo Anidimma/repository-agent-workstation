@@ -11,6 +11,25 @@ from bridge.contract import scene
 from bridge.comfy import Comfy
 from bridge.server import allowed
 
+class CreationTests(unittest.TestCase):
+    def test_minimal_profiles(self):
+        from tools.bootstrap import PROFILES
+        with tempfile.TemporaryDirectory() as folder, patch("builtins.print"):
+            for profile in PROFILES:
+                root = Path(folder)/profile
+                subprocess.run(["git","init","-q",str(root)],check=True)
+                args = parser().parse_args([str(root),"--profile",profile,
+                                           "--bridge-python",sys.executable])
+                initialize(args)
+                self.assertEqual({p.name for p in root.iterdir()},{".git"})
+                args.apply = True
+                initialize(args)
+                self.assertEqual({p.name for p in (root/"Documentation").iterdir()},
+                                 {"ProjectContext.md"})
+                for name in ("Assets","ComfyUIWorkflows","Scripts","Tests","Builds"):
+                    self.assertFalse((root/name).exists(),name)
+                self.assertIn("Creation and retention",(root/"AGENTS.md").read_text("utf8"))
+
 class RepairTests(unittest.TestCase):
     def test_relocation(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -76,7 +95,10 @@ class Tests(unittest.TestCase):
     def tearDownClass(cls):cls.server.shutdown();cls.server.server_close();cls.temp.cleanup()
     def test_profiles_and_skill_format(self):
         cat=json.loads((PKG/"templates/skill-catalogue.json").read_text())
-        self.assertEqual(len(cat),100)
+        self.assertEqual(len(cat),101)
+        for root in (self.a,self.b):
+            self.assertIn("Mandatory knowledge handoff",(root/"AGENTS.md").read_text(encoding="utf-8"))
+            self.assertIn("cursor.md",(root/".agents/skills/workstation-knowledge/INDEX.md").read_text(encoding="utf-8"))
         for s in cat:
             x=(PKG/"skills"/s["id"]/"SKILL.md").read_text()
             self.assertTrue(x.startswith("---\nname: "+s["id"]+"\ndescription:"))
