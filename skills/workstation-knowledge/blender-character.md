@@ -174,3 +174,9 @@ Studio character tools 1.12.0. Follow Engineering/CharacterStudy/viewer/README.m
 ## Replay checkout integrity | 31 December 2026
 
 Preserve the scoped Engineering/CharacterStudy/.gitattributes when publishing the source kit. With core.autocrlf enabled an isolated Windows checkout changed 35 of 35 hashes. The kit uses * -text to preserve exact bytes. From Studio run `git check-attr text -- Engineering/CharacterStudy/viewer/README.md` and expect unset. In a fresh checkout recompute every sources.json SHA-256 before replay. Restore original bytes on mismatch. Never regenerate hashes to conceal drift. Apply this rule only to the replay kit.
+
+## Blender sidebar memory and viewer cache isolation
+
+For Studio Codex . Blender, use Second Brain and enable **Use notes in replies**. Ask about the previous chat, check the title and confirm before sending. The excerpt includes up to eight messages of 750 characters each from another chat on the same provider in this file. Unsaved windows share the inbox. Disable notes to opt out. Run `python -I -B verify_library.py` in the sidebar repository to check recall, cancellation and isolation. Restart Blender after saving work to load an update.
+
+Model Viewer 1.27.1 uses each job directory for Blender reconstruction and conversion, and separate preview and motion folders. Older installations can use the viewer cache isolation patch in Studio Workstation. Verify both JavaScript files with Node syntax checks and run `node viewer/test-allreconstruct.cjs --plan` from the kit. A directory containing .thumbnails/large and .thumbnails/fail/blender is consistent with Blender cache creation. Verify paths and contents before relocating anything. The cause of a malformed profile path remains unconfirmed. Roll back using the previous package. Live UI and cache recurrence checks are separate from offline tests.
